@@ -1,5 +1,5 @@
 // Çevrimdışı çalışma. Veri dosyaları önce ağdan; hava ve harita döşemeleri buradan geçmez.
-const SURUM = 'sinop-v6';
+const SURUM = 'sinop-v9';
 const KABUK = [
   './', 'index.html', 'app.css', 'manifest.webmanifest',
   'js/app.js', 'js/ayar.js', 'js/ekranlar.js', 'js/harita.js', 'js/hava.js', 'js/oneri.js', 'js/veri.js',

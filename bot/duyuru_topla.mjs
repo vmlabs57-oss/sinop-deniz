@@ -24,17 +24,21 @@ export function tarihCoz(s) {
   return Number(a) >= 1 && Number(a) <= 12 && Number(g) >= 1 && Number(g) <= 31 ? t : null;
 }
 
+// Konular: deniz yasağı, hava raporu, su ve elektrik kesintisi, yol, etkinlik (konser, tiyatro, söyleşi…), spor turnuvası.
 const KONU = {
   deniz: /denize gir|yüzme|yüzmek|plaj|boğul|sahil güvenlik/,
-  hava: /meteoroloji|fırtına|kuvvetli (yağış|rüzgar|rüzgâr)|sağanak|kar yağışı|sel baskını|hortum|don olayı/,
+  hava: /meteoroloji|hava durumu|fırtına|kuvvetli (yağış|rüzgar|rüzgâr)|sağanak|kar yağışı|sel baskını|hortum|don olayı/,
   su: /su kesinti|sular(ın)? kesil|su verilemeyecek|içme suyu|su arıza|susuz kalacak/,
   elektrik: /elektrik kesinti|enerji kesinti/,
   yol: /yol (çalışma|yapım|kapa|bakım)|trafiğe kapa|ulaşıma kapa|asfalt|kilit parke|güzergah değiş/,
-  etkinlik: /konser|festival|tiyatro|sergi(?!l)|şenlik|şöleni|turnuva|gösteri(?!l)|söyleşi|panel|etkinli[kğ]|anma programı|fuar|dinleti|sinema/,
+  spor: /turnuva|şampiyona/,
+  etkinlik: /konser|festival|tiyatro|söyleşi|panel|şenlik|şöleni|dinleti|sergi(?!l)|gösteri(?!l)|sinema|etkinli[kğ]/,
 };
+// Tören ve yayın haberleri etkinlik sayılmaz (konser hariç).
+const ETKINLIK_DEGIL = /anma (programı|töreni)|kitap olarak|yardımcı kitap|eğitim materyali/;
 export const turler = baslik => {
   const s = baslik.toLocaleLowerCase('tr');
-  return Object.keys(KONU).filter(k => KONU[k].test(s));
+  return Object.keys(KONU).filter(k => KONU[k].test(s) && !(k === 'etkinlik' && ETKINLIK_DEGIL.test(s) && !s.includes('konser')));
 };
 
 const VARLIK = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ccedil: 'ç', Ccedil: 'Ç', ouml: 'ö', Ouml: 'Ö', uuml: 'ü', Uuml: 'Ü', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”' };

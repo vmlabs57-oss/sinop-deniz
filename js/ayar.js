@@ -20,7 +20,7 @@ export const AYAR = {
   // Resmî duyuru akışı: GitHub görevi günceller; ulaşılamazsa uygulamayla gelen dosya denenir.
   akisAdresi: 'https://vmlabs57-oss.github.io/sinop-deniz/data/akis.json',
   akisEskiSaat: 24,
-  akisUyariGun: 7,
+  akisUyariGun: 14,
   // "Bize yaz" kanalı henüz belli değil: { eposta: '' } ya da { whatsapp: '90…' }
   iletisim: null,
 };

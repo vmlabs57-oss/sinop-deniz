@@ -10,7 +10,7 @@ const ana = document.getElementById('m'), alt = document.getElementById('n');
 const NAV = [['ana', 'dolphin', 'Başlangıç'], ['liste', 'world_map', 'Harita'], ['etkinlik', 'admission_tickets', 'Etkinlik'], ['yemek', 'fork_and_knife_with_plate', 'Ye-iç'], ['daha', 'daha', 'Daha']];
 const DAHA = ['tekne', 'yat', 'taksi', 'yaz', 'hakkinda', 'duyuru'];
 const d = {
-  veri: null, hava: null, sonHava: null, bilgi: null, plan: [], akis: null, yasakGoster: false, ekran: 'ana', yerId: null, yon: null, bolge: 'merkez', sira: 0, onay: false, konum: null, noktalar: {},
+  veri: null, hava: null, sonHava: null, bilgi: null, plan: [], akis: null, yasakGoster: false, ekran: 'ana', yerId: null, bolge: 'merkez', sira: 0, onay: false, konum: null, noktalar: {},
   ios: /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
 };
 let harita = null;
@@ -64,12 +64,11 @@ function git(ekran, id) {
 
 function tikla(e) {
   if (e.target.closest('a') || e.target.closest('#harita')) return;
-  const t = e.target.closest('[data-git],[data-yer],[data-yon],[data-bolge],[data-sonraki],[data-onay],[data-konum],[data-yasak],[data-kopyala]');
+  const t = e.target.closest('[data-git],[data-yer],[data-bolge],[data-sonraki],[data-onay],[data-konum],[data-yasak],[data-kopyala]');
   if (!t) return;
   const v = t.dataset;
   if (v.git) return git(v.git);
   if (v.yer) return git('koy', v.yer);
-  if (v.yon !== undefined) d.yon = v.yon || null;
   if (v.bolge) d.bolge = v.bolge;
   if (v.sonraki) { d.sira++; d.onay = false; }
   if (v.onay) d.onay = true;

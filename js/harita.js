@@ -50,6 +50,8 @@ export function haritaKur(el, { kiyi, isaretler, secili, kutu, sec }) {
     el.append(kap);
     const [a, b, c, d] = KUTU[kutu] ?? KUTU.merkez;
     harita = new gl.Map({ container: kap, style: 'https://tiles.openfreemap.org/styles/liberty', bounds: [[a, b], [c, d]], attributionControl: { compact: false }, dragRotate: false });
+    harita.touchZoomRotate.disableRotation(); // harita dönmesin: rüzgâr okları kuzeye göre
+    harita.keyboard.disableRotation();
     sure = setTimeout(vazgec, 8000);
     harita.once('load', () => {
       clearTimeout(sure);

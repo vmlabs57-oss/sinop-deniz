@@ -25,13 +25,6 @@ export function kontrolEski(duyurular, simdi) {
   return !(simdi.getTime() - t <= AYAR.kontrolSaat * 3_600_000);
 }
 
-export function denemeHavasi(hava, yon, simdi) {
-  const a = SEKIZ.indexOf(yon) * 45;
-  if (!hava) return { ruzgar: 20, ruzgarYon: a, hamle: 20, dalga: 0, dalgaYon: a, olu: 0, oluYon: a, su: null, zaman: simdi.getTime() };
-  const hafif = (hava.ruzgarMax ?? hava.ruzgar) < AYAR.ruzgarHafif;
-  return { ...hava, ruzgarYon: a, ruzgarYonlar: [a], ...(hafif ? { ruzgar: 20, ruzgarMax: 20 } : {}) };
-}
-
 const UY = `<div class="uy">Dalmadan önce bir bak: bugün yasak var mı, cankurtaran bayrağı ne renk? Rüzgâr almıyor diye tehlikesiz sanma. Acil <a href="tel:112">112</a>, Sahil Güvenlik <a href="tel:158">158</a>.</div>`;
 const aktifler = d => d.veri.duyurular.duyurular.filter(x => duyuruAktif(x, d.simdi));
 const yerBul = (d, id) => d.veri.yerler.find(y => y.id === id);
@@ -44,9 +37,11 @@ export function havaKodu(kod, gece) {
   return k ? [k[1], kod === 0 && gece ? 'crescent_moon' : k[2]] : null;
 }
 
-const KONU_ADI = { deniz: 'Deniz', hava: 'Hava uyarısı', su: 'Su kesintisi', elektrik: 'Elektrik', yol: 'Yol', etkinlik: 'Etkinlik' };
+const KONU_ADI = { deniz: 'Deniz', hava: 'Hava raporu', su: 'Su kesintisi', elektrik: 'Elektrik', yol: 'Yol', etkinlik: 'Etkinlik', spor: 'Spor' };
 const RESMI = /^https:\/\/www\.sinop\.(gov|bel)\.tr\//;
-const akisOgeleri = d => (d.akis?.ogeler ?? []).filter(x => RESMI.test(x.url));
+// Yalnız ilgilendiğimiz konular; eski taramadan kalan başka sınıflar gösterilmez.
+const akisOgeleri = d => (d.akis?.ogeler ?? []).filter(x => RESMI.test(x.url))
+  .map(x => ({ ...x, tur: x.tur.filter(t => Object.hasOwn(KONU_ADI, t)) })).filter(x => x.tur.length);
 const yeni = (d, x, gun) => x.tarih && d.simdi.getTime() - Date.parse(`${x.tarih}T00:00:00+03:00`) <= gun * 86_400_000;
 const duyuruKarti = x => `<a class="duyuru" href="${kacir(x.url)}" target="_blank" rel="noopener"><em class="k-${kacir(x.tur[0])}">${x.tur.map(t => kacir(KONU_ADI[t] ?? t)).join(', ')}</em><b>${kacir(x.baslik)}</b><small>${[x.kaynak, x.tarih?.split('-').reverse().join('.')].filter(Boolean).map(kacir).join(', ')}</small></a>`;
 function anaDuyuru(d) {
@@ -135,25 +130,32 @@ const foto = y => y.fotograflar?.length
 
 const SEVIYE = [['Rüzgâr almıyor gibi', '#17935c'], ['Biraz alır', '#b87600']];
 
-const KONUM = [[0, -100], [88, -54], [106, 0], [88, 54], [0, 100], [-88, 54], [-106, 0], [-88, -54]];
-function gul(secili) {
+// Rüzgâr gülü göstergesi: o anki hâkim rüzgâr.
+function gul(h) {
+  if (!h || !Number.isFinite(h.ruzgarYon)) return '<div class="gul"><span><b>Rüzgâr bilgisi yok</b></span></div>';
+  const sira = ((Math.round(h.ruzgarYon / 45) % 8) + 8) % 8;
   const P = (r, a) => `${(60 + r * Math.sin(a * Math.PI / 180)).toFixed(1)},${(60 - r * Math.cos(a * Math.PI / 180)).toFixed(1)}`;
-  const kollar = SEKIZ.map((k, i) => `<path d="M60 60L${P(12, i * 45 - 45)}L${P(i % 2 ? 34 : 50, i * 45)}L${P(12, i * 45 + 45)}Z" fill="${k === secili ? '#ff6f61' : i % 2 ? '#9fded6' : '#ffd36e'}"/>`).join('');
-  return `<div class="gul" role="group" aria-label="Rüzgâr gülü"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#fff"/>${kollar}<circle cx="60" cy="60" r="9" fill="#fff"/></svg>${SEKIZ.map((k, i) => `<button data-yon="${k}" aria-pressed="${k === secili}" style="translate:calc(-50% + ${KONUM[i][0]}px) calc(-50% + ${KONUM[i][1]}px)">${AD[k]}</button>`).join('')}</div>`;
+  const kollar = SEKIZ.map((k, i) => `<path d="M60 60L${P(14, i * 45 - 45)}L${P(i === sira ? 58 : i % 2 ? 36 : 48, i * 45)}L${P(14, i * 45 + 45)}Z" fill="${i === sira ? '#e8503f' : i % 2 ? '#9fded6' : '#ffd36e'}"/>`).join('');
+  return `<div class="gul"><svg viewBox="0 0 120 120" aria-hidden="true">${kollar}<circle cx="60" cy="60" r="9" fill="#fff"/></svg><span><small>Şu an hâkim rüzgâr</small><b>${AD[SEKIZ[sira]]}</b><small>${sayi(h.ruzgar)} km/sa</small></span></div>`;
 }
 
-// Listede gösterilecek sonuç: deneme yönü seçiliyse onunla, fırtınada her zaman gerçek durum.
+// Harita üstü rüzgâr okları: ok, rüzgârın GİTTİĞİ yönü gösterir.
+function ruzgarOklari(d) {
+  const gelis = d.hava?.ruzgarYon;
+  if (!Number.isFinite(gelis)) return '';
+  const ok = '<svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 2l9 13h-5.500v22h-7V15H3z"/></svg>';
+  return `<div class="oklar" style="--aci:${Math.round(gelis + 180) % 360}deg">${[0, 1, 2, 3, 4, 5].map(i => `<span class="ok o${i}">${ok}</span>`).join('')}<b>Rüzgâr: ${yonAdi(gelis)}, ${sayi(d.hava.ruzgar)} km/sa</b></div>`;
+}
+
+// Listede gösterilecek sonuç; fırtınada rüzgârdan korunan yerler.
 export function listeSonucu(d) {
-  if (d.sonuc.durum === 'kiyida_kal') {
-    // Yüzme önerisi değil: yalnız rüzgârın yönüne göre korunan yerler.
-    const a = d.yon ? SEKIZ.indexOf(d.yon) * 45 : d.hava.ruzgarYon;
-    const yonler = !d.yon && d.hava.ruzgarYonlar?.length ? d.hava.ruzgarYonlar : [a];
-    const sakin = { ruzgar: 20, ruzgarYon: a, ruzgarYonlar: yonler, hamle: 20, dalga: 0, dalgaYon: a, olu: 0, oluYon: a, zaman: d.simdi.getTime() };
-    const s = degerlendir(d.veri.yerler, sakin, d.veri.duyurular.duyurular, d.simdi, d.konum);
-    return { ...s, durum: 'korunak', neden: d.sonuc.neden };
-  }
-  if (!d.yon) return d.sonuc;
-  return degerlendir(d.veri.yerler, denemeHavasi(d.hava, d.yon, d.simdi), d.veri.duyurular.duyurular, d.simdi, d.konum);
+  if (d.sonuc.durum !== 'kiyida_kal') return d.sonuc;
+  // Yüzme önerisi değil: yalnız rüzgârın yönüne göre korunan yerler.
+  const a = d.hava.ruzgarYon;
+  const yonler = d.hava.ruzgarYonlar?.length ? d.hava.ruzgarYonlar : [a];
+  const sakin = { ruzgar: 20, ruzgarYon: a, ruzgarYonlar: yonler, hamle: 20, dalga: 0, dalgaYon: a, olu: 0, oluYon: a, zaman: d.simdi.getTime() };
+  const s = degerlendir(d.veri.yerler, sakin, d.veri.duyurular.duyurular, d.simdi, d.konum);
+  return { ...s, durum: 'korunak', neden: d.sonuc.neden };
 }
 export function isaretler(d) {
   const s = listeSonucu(d), yasakli = new Set(aktifler(d).flatMap(x => x.kapsam));
@@ -194,9 +196,8 @@ ${dg('liste', 'beach_with_umbrella', 'Bugün nereye kaçalım?', '', 'ana')}
 <button class="bag" data-git="hakkinda">Hakkında ve kaynaklar</button>`;
   },
   liste(d) {
-    const s = listeSonucu(d), gercek = d.hava ? SEKIZ[((Math.round(d.hava.ruzgarYon / 45) % 8) + 8) % 8] : null, secili = d.yon ?? gercek;
+    const s = listeSonucu(d), secili = d.hava ? SEKIZ[((Math.round(d.hava.ruzgarYon / 45) % 8) + 8) % 8] : null;
     const korunak = s.durum === 'korunak';
-    const deneme = d.yon ? `<div class="serit sari">Deneme: ${AD[d.yon].toLocaleLowerCase('tr')} olsaydı.${d.hava ? ((d.hava.ruzgarMax ?? d.hava.ruzgar) < AYAR.ruzgarHafif ? ' Rüzgâr 20 km/sa varsayıldı.' : '') : ' Varsayım: rüzgâr 20 km/sa, dalga yok.'} <button data-yon="">Bugüne dön</button></div>` : '';
     const uyari = korunak ? `<div class="serit kirmizi">Deniz sert (${kacir(s.neden)}): suya girme. Aşağıdakiler yalnız rüzgârdan korunan köşeler, kıyıda keyif için.</div>` : '';
     const kart = (x, i) => {
       const uzak = d.konum ? `${sayi(uzaklik(d.konum, x.yer).km, 1)} km` : '';
@@ -204,12 +205,12 @@ ${dg('liste', 'beach_with_umbrella', 'Bugün nereye kaçalım?', '', 'ana')}
       return `<button class="yer${korunak ? ' korunak' : ''}" data-yer="${kacir(x.yer.id)}"><span class="resim">${manzara}<span class="no" style="background:${korunak ? '#3a7ca5' : SEVIYE[x.seviye][1]}">${i + 1}</span></span><span class="yazi"><b>${kacir(x.yer.ad)}</b><small>${[kacir(x.yer.ilce), uzak, x.yer.durum === 'dogrulanmamis' ? 'doğrulanmadı' : ''].filter(Boolean).join(', ')}</small><em class="${korunak ? 'mavi' : x.seviye ? 'sari' : 'yesil'}">${etiket}</em>${x.notlar.map(n => `<small class="dikkat">${kacir(n)}</small>`).join('')}</span><i aria-hidden="true">›</i></button>`;
     };
     const bos = s.durum === 'veri_yok' ? kiyidaKal(s) : '<div class="uy">Bu rüzgârda listedeki hiçbir yer korunaklı görünmüyor. Bugün kıyıda çay keyfi daha iyi.</div>';
-    const baslik = !secili ? 'Rüzgârı seç' : korunak ? `${AD[secili]} var, korunaklı köşeler` : `${AD[secili]} varsa buralara!`;
-    return `${serit(d)}<h2>${baslik}</h2>${gul(secili)}${deneme}${uyari}
+    const baslik = !secili ? 'Bugün nereye?' : korunak ? `${AD[secili]} var, korunaklı köşeler` : `${AD[secili]} varsa buralara!`;
+    return `${serit(d)}<h2>${baslik}</h2>${gul(d.hava)}${uyari}
 <div class="yerler">${s.liste.length ? s.liste.map(kart).join('') : bos}</div>${s.ripUyarisi ? '<div class="serit kirmizi">Kuzeyden dalga var: kuzey kıyıda rip akıntısı riski.</div>' : ''}${UY}
 ${d.konum ? '' : '<button class="bag" data-konum="1">Bana yakın olanlar üstte olsun</button>'}
 <h3>Haritada gör</h3><div class="sekme"><button data-bolge="merkez" aria-pressed="${d.bolge === 'merkez'}">Şehir merkezi</button><button data-bolge="il" aria-pressed="${d.bolge === 'il'}">Tüm il</button></div>
-<div id="harita" class="harita"></div><button class="bag" data-yasak="1">${d.yasakGoster ? 'Yasak yerleri haritadan gizle' : 'Yasak yerleri haritada göster'}</button>
+<div class="haritakap"><div id="harita" class="harita"></div>${ruzgarOklari(d)}</div><button class="bag" data-yasak="1">${d.yasakGoster ? 'Yasak yerleri haritadan gizle' : 'Yasak yerleri haritada göster'}</button>
 <details><summary>Tüm yerler, doğrulanmadı (öneri değil)</summary>${[...new Set(d.veri.yerler.map(y => y.ilce))].map(ilce => { const L = d.veri.yerler.filter(y => y.ilce === ilce && y.durum === 'dogrulanmamis' && !y.aday); return L.length ? `<h3>${kacir(ilce)}</h3>${L.map(y => `<button class="sat" data-yer="${kacir(y.id)}"><span class="no n">?</span><span><b>${kacir(y.ad)}</b><small>Doğrulanmadı</small></span></button>`).join('')}` : ''; }).join('')}</details>
 <details><summary>Yasak kaydı olan yerler</summary>${d.veri.yerler.filter(y => y.durum === 'yasak').map(y => `<button class="sat" data-yer="${kacir(y.id)}"><span class="no y">−</span><span><b>${kacir(y.ad)}</b><small>${kacir(y.not_ || y.uyari)}</small></span></button>`).join('')}</details>`;
   },
@@ -243,7 +244,7 @@ ${yasak ? '' : dis(yolAdresi(y, d.ios), 'compass', 'Yol tarifi', 'ana')}
     if (!d.akis) return `${bas}<div class="kart"><p>Duyurular alınamadı.</p></div>${site}${geri}`;
     if (!d.akis.guncelleme) return `${bas}<div class="kart"><p>Henüz tarama yapılmadı.</p></div>${site}${geri}`;
     const eski = d.simdi.getTime() - Date.parse(d.akis.guncelleme) > AYAR.akisEskiSaat * 3_600_000;
-    const L = akisOgeleri(d);
+    const L = akisOgeleri(d).sort((a, b) => b.tur.includes('deniz') - a.tur.includes('deniz')); // deniz duyurusu en üstte
     return `${bas}${eski ? '<div class="serit kirmizi">Duyuru listesi güncel olmayabilir; resmî siteye bak.</div>' : ''}<p class="not">Son tarama: ${saat(Date.parse(d.akis.guncelleme))}</p>${L.length ? L.map(duyuruKarti).join('') : '<div class="kart"><p>Son 90 günde ilgili duyuru bulunmadı.</p></div>'}${site}${geri}`;
   },
   etkinlik(d) {
