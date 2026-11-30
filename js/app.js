@@ -4,12 +4,13 @@ import { havaAl, gecerli, noktaAl, dilimler } from './hava.js';
 import { degerlendir } from './oneri.js';
 import { ekranlar, isaretler } from './ekranlar.js';
 import { haritaKur } from './harita.js';
+import { AYAR } from './ayar.js';
 
 const ana = document.getElementById('m'), alt = document.getElementById('n');
 const NAV = [['ana', 'dolphin', 'Başlangıç'], ['liste', 'world_map', 'Harita'], ['etkinlik', 'admission_tickets', 'Etkinlik'], ['yemek', 'fork_and_knife_with_plate', 'Ye-iç'], ['daha', 'daha', 'Daha']];
-const DAHA = ['tekne', 'yat', 'taksi', 'yaz', 'hakkinda'];
+const DAHA = ['tekne', 'yat', 'taksi', 'yaz', 'hakkinda', 'duyuru'];
 const d = {
-  veri: null, hava: null, sonHava: null, bilgi: null, plan: [], yasakGoster: false, ekran: 'ana', yerId: null, yon: null, bolge: 'merkez', sira: 0, onay: false, konum: null, noktalar: {},
+  veri: null, hava: null, sonHava: null, bilgi: null, plan: [], akis: null, yasakGoster: false, ekran: 'ana', yerId: null, yon: null, bolge: 'merkez', sira: 0, onay: false, konum: null, noktalar: {},
   ios: /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
 };
 let harita = null;
@@ -84,6 +85,17 @@ function tikla(e) {
 }
 
 let sonYukleme = 0;
+// Resmî duyurular yan bilgidir: alınamazsa uygulama çalışmaya devam eder.
+async function akisAl() {
+  for (const u of [AYAR.akisAdresi, 'data/akis.json']) {
+    try {
+      const y = await fetch(u, { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
+      const a = y.ok ? await y.json() : null;
+      if (Array.isArray(a?.ogeler)) { d.akis = a; return ciz(); }
+    } catch { /* sıradaki adres */ }
+  }
+}
+
 async function tazele() {
   try {
     d.veri = await yukle((u, o) => fetch(u, o));
@@ -94,6 +106,7 @@ async function tazele() {
     }
   }
   sonYukleme = Date.now();
+  akisAl();
   for (const id in d.noktalar) if (d.noktalar[id] === null) delete d.noktalar[id]; // alınamayanları yeniden dene
   ciz();
   const r = d.ornek ? { hava: ornekHava(), bilgi: { sicaklik: 25, nem: 62, kod: 1, gece: false, gunKod: 1, enb: 27, enk: 19 }, plan: dilimler(Date.now()).map((x, i) => ({ ...x, hava: { ...ornekHava(), zaman: x.t, ruzgarYon: [315, 45, 200][i], dalga: [0.3, 0.5, 1.6][i] } })) } : await havaAl({ getir, depo, simdi: Date.now() });

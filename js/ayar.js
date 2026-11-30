@@ -17,6 +17,10 @@ export const AYAR = {
   ayrisDalga: 0.5,   // m
   metnoDk: 90,
   sezon: ['06-15', '09-15'],
+  // Resmî duyuru akışı: GitHub görevi günceller; ulaşılamazsa uygulamayla gelen dosya denenir.
+  akisAdresi: 'https://vmlabs57-oss.github.io/sinop-deniz/data/akis.json',
+  akisEskiSaat: 24,
+  akisUyariGun: 7,
   // "Bize yaz" kanalı henüz belli değil: { eposta: '' } ya da { whatsapp: '90…' }
   iletisim: null,
 };

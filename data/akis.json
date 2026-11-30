@@ -1,0 +1,67 @@
+{
+ "guncelleme": "2026-11-30T23:34:14.033Z",
+ "kaynaklar": [
+  {
+   "ad": "Valilik haber",
+   "ok": true,
+   "adet": 10
+  },
+  {
+   "ad": "Valilik duyuru",
+   "ok": true,
+   "adet": 10
+  },
+  {
+   "ad": "Belediye haber",
+   "ok": true,
+   "adet": 9
+  },
+  {
+   "ad": "Belediye etkinlik",
+   "ok": true,
+   "adet": 1
+  }
+ ],
+ "ogeler": [
+  {
+   "baslik": "Millî Savunma Üniversitesi Rektörü Prof. Dr. Erhan Afyoncu'nun Konuşmacı Olarak Teşrif Edeceği 'Tarih ve Gelecek' Paneline Tüm Halkımız Davetlidir.",
+   "url": "https://www.sinop.gov.tr/mill-savunma-universitesi-rektoru-prof-dr-erhan-afyoncunun-konusmaci-olarak-tesrif-edecegi-tarih-ve-gelecek-paneline-tum-halkimiz-davetlidir",
+   "kaynak": "Valilik",
+   "kaynakAdi": "Valilik haber",
+   "tarih": "2026-11-29",
+   "tur": [
+    "etkinlik"
+   ]
+  },
+  {
+   "baslik": "30 KASIM SİNOP DENİZ ŞEHİTLERİNİ ANMA PROGRAMI",
+   "url": "https://www.sinop.gov.tr/30-kasim-sinop-deniz-sehitlerini-anma-programi2026",
+   "kaynak": "Valilik",
+   "kaynakAdi": "Valilik haber",
+   "tarih": "2026-11-29",
+   "tur": [
+    "etkinlik"
+   ]
+  },
+  {
+   "baslik": "GURURLUYUZ: \"Destanlarımızı Sahneliyoruz” Projemizin Tiyatro Metinlerini İçeren Eser, Eğitim Materyali “Yardımcı Kitap” Olarak Kabul Edildi.",
+   "url": "https://www.sinop.gov.tr/gururluyuz-destanlarimizi-sahneliyoruz-projemizin-tiyatro-metinlerini-iceren-eser-egitim-materyali-yardimci-kitap-olarak-kabul-edildi",
+   "kaynak": "Valilik",
+   "kaynakAdi": "Valilik haber",
+   "tarih": "2026-11-11",
+   "tur": [
+    "etkinlik"
+   ]
+  },
+  {
+   "baslik": "10 KASIM ATATÜRK'Ü ANMA PROGRAMI",
+   "url": "https://www.sinop.gov.tr/10-kasim-ataturku-anma-programi",
+   "kaynak": "Valilik",
+   "kaynakAdi": "Valilik haber",
+   "tarih": "2026-11-09",
+   "tur": [
+    "etkinlik"
+   ]
+  }
+ ]
+}

@@ -44,8 +44,19 @@ export function havaKodu(kod, gece) {
   return k ? [k[1], kod === 0 && gece ? 'crescent_moon' : k[2]] : null;
 }
 
+const KONU_ADI = { deniz: 'Deniz', hava: 'Hava uyarısı', su: 'Su kesintisi', elektrik: 'Elektrik', yol: 'Yol', etkinlik: 'Etkinlik' };
+const RESMI = /^https:\/\/www\.sinop\.(gov|bel)\.tr\//;
+const akisOgeleri = d => (d.akis?.ogeler ?? []).filter(x => RESMI.test(x.url));
+const yeni = (d, x, gun) => x.tarih && d.simdi.getTime() - Date.parse(`${x.tarih}T00:00:00+03:00`) <= gun * 86_400_000;
+const duyuruKarti = x => `<a class="duyuru" href="${kacir(x.url)}" target="_blank" rel="noopener"><em class="k-${kacir(x.tur[0])}">${x.tur.map(t => kacir(KONU_ADI[t] ?? t)).join(', ')}</em><b>${kacir(x.baslik)}</b><small>${[x.kaynak, x.tarih?.split('-').reverse().join('.')].filter(Boolean).map(kacir).join(', ')}</small></a>`;
+function anaDuyuru(d) {
+  const L = akisOgeleri(d).filter(x => yeni(d, x, 14) && !x.tur.includes('deniz')).slice(0, 3);
+  return `${L.length ? `<h3>Resmî duyurular</h3>${L.map(duyuruKarti).join('')}` : ''}<button class="bag" data-git="duyuru">Tüm duyurular</button>`;
+}
+
 export function serit(d) {
   const o = [], hap = [];
+  for (const x of akisOgeleri(d).filter(x => x.tur.includes('deniz') && yeni(d, x, AYAR.akisUyariGun)).slice(0, 2)) o.push(`<div class="serit kirmizi">Resmî duyuru: <a href="${kacir(x.url)}" target="_blank" rel="noopener">${kacir(x.baslik)}</a></div>`);
   if (d.ornek) o.push('<div class="serit kirmizi">ÖRNEK HAVA: gerçek değil, yalnız ekranları denemek için.</div>');
   if (d.veri.deneme) hap.push('<span>Deneme sürümü, yerler doğrulanmadı</span>');
   for (const x of aktifler(d)) o.push(`<div class="serit kirmizi">Yasak: ${x.kapsam.map(i => kacir(yerBul(d, i)?.ad ?? i)).join(', ')}. ${kacir(x.gerekce)}</div>`);
@@ -175,7 +186,7 @@ const YEMEK_ARA = [['restoran Sinop', 'Restoran ara'], ['Sinop mantısı', 'Mant
 
 export const ekranlar = {
   ana(d) {
-    return `${serit(d)}${sahne(d)}${havaKarti(d)}${d.sonuc.durum === 'oneri' ? '' : kiyidaKal(d.sonuc)}${gunPlani(d)}
+    return `${serit(d)}${sahne(d)}${havaKarti(d)}${d.sonuc.durum === 'oneri' ? '' : kiyidaKal(d.sonuc)}${gunPlani(d)}${anaDuyuru(d)}
 ${dg('liste', 'beach_with_umbrella', 'Bugün nereye kaçalım?', '', 'ana')}
 <div class="iki">${dg('git', 'compass', 'Beni götür')}${dg('oner', 'spiral_shell', 'Başka yer öner')}</div>
 <div class="iki">${dg('etkinlik', 'admission_tickets', 'Etkinlikler')}${dg('yemek', 'fork_and_knife_with_plate', 'Nerede ne yenir')}</div>
@@ -225,12 +236,22 @@ ${yasak ? '' : dis(yolAdresi(y, d.ios), 'compass', 'Yol tarifi', 'ana')}
 <div class="iki">${dis(ara('market'), 'world_map', 'Yakında market')}${dis(ara('restoran'), 'world_map', 'Yakında yemek')}</div>
 <details><summary>Kaynaklar</summary><ul>${y.kaynaklar.filter(k => /^https?:\/\//.test(k.url)).map(k => `<li><a href="${kacir(k.url)}" target="_blank" rel="noopener">${kacir(new URL(k.url).hostname)}</a>, okunma ${kacir(k.tarih)}</li>`).join('')}</ul></details>${UY}`;
   },
+  duyuru(d) {
+    const bas = '<h2>Resmî duyurular</h2>';
+    const geri = dg('ana', 'dolphin', 'Başa dön');
+    const site = '<p class="not">Kaynak: Sinop Valiliği ve Sinop Belediyesi siteleri. Başlıklar otomatik taranır; her şeyi yakalayamayabilir.</p>';
+    if (!d.akis) return `${bas}<div class="kart"><p>Duyurular alınamadı.</p></div>${site}${geri}`;
+    if (!d.akis.guncelleme) return `${bas}<div class="kart"><p>Henüz tarama yapılmadı.</p></div>${site}${geri}`;
+    const eski = d.simdi.getTime() - Date.parse(d.akis.guncelleme) > AYAR.akisEskiSaat * 3_600_000;
+    const L = akisOgeleri(d);
+    return `${bas}${eski ? '<div class="serit kirmizi">Duyuru listesi güncel olmayabilir; resmî siteye bak.</div>' : ''}<p class="not">Son tarama: ${saat(Date.parse(d.akis.guncelleme))}</p>${L.length ? L.map(duyuruKarti).join('') : '<div class="kart"><p>Son 90 günde ilgili duyuru bulunmadı.</p></div>'}${site}${geri}`;
+  },
   etkinlik(d) {
     const bugun = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(d.simdi);
     const L = [...d.veri.etkinlikler].filter(e => e.tarih >= bugun).sort((a, b) => `${a.tarih}${a.saat ?? ''}`.localeCompare(`${b.tarih}${b.saat ?? ''}`));
     const kart = e => `<div class="kart sol"><h3>${kacir(e.ad)}</h3><p>${[e.tarih.split('-').reverse().join('.'), e.saat, e.yer].filter(Boolean).map(kacir).join(', ')}</p>${/^https?:\/\//.test(e.kaynak) ? `<p><a href="${kacir(e.kaynak)}" target="_blank" rel="noopener">Ayrıntı</a></p>` : ''}</div>`;
     const bolum = (b, x) => (x.length ? `<h3>${b}</h3>${x.map(kart).join('')}` : '');
-    return `<h2>Etkinlikler</h2>${L.length ? bolum('Bugün', L.filter(e => e.tarih === bugun)) + bolum('Yaklaşan', L.filter(e => e.tarih > bugun)) : '<div class="kart"><img class="ik dev" src="img/admission_tickets.svg" alt=""><p>Şu an kayıtlı etkinlik yok. Konser, gösteri duyduysan bize yaz.</p></div>'}${dg('yaz', 'love_letter', 'Etkinlik bildir')}`;
+    return `<h2>Etkinlikler</h2>${L.length ? bolum('Bugün', L.filter(e => e.tarih === bugun)) + bolum('Yaklaşan', L.filter(e => e.tarih > bugun)) : '<div class="kart"><img class="ik dev" src="img/admission_tickets.svg" alt=""><p>Şu an kayıtlı etkinlik yok. Konser, gösteri duyduysan bize yaz.</p></div>'}${(() => { const R = akisOgeleri(d).filter(x => x.tur.includes('etkinlik')).slice(0, 10); return R.length ? `<h3>Resmî sitelerden</h3>${R.map(duyuruKarti).join('')}` : ''; })()}${dg('yaz', 'love_letter', 'Etkinlik bildir')}`;
   },
   yemek(d) {
     const { lezzetler, mekanlar } = d.veri.yemek;
@@ -238,7 +259,7 @@ ${yasak ? '' : dis(yolAdresi(y, d.ios), 'compass', 'Yol tarifi', 'ana')}
 ${mekanlar.length ? mekanlar.map(m => `<div class="kart sol"><h3>${kacir(m.ad)}</h3><p>${[m.tur, m.adres].filter(Boolean).map(kacir).join(', ')}</p>${m.telefon ? `<p><a href="tel:${String(m.telefon).replace(/[^\d+]/g, '')}">${kacir(m.telefon)}</a></p>` : ''}</div>`).join('') : '<div class="uy">Daha doğrulanmış mekân yok. Aşağıdaki düğmeler harita uygulamasında arar.</div>'}
 <div class="iki">${YEMEK_ARA.map(([q, a]) => dis(`https://www.google.com/maps/search/${encodeURIComponent(q)}`, 'fork_and_knife_with_plate', a)).join('')}</div>`;
   },
-  daha: () => `<h2>Daha neler var?</h2>${dg('tekne', 'motor_boat', 'Tekne kirala')}${dg('yat', 'sailboat', 'Özel yat turu')}${dg('taksi', 'taxi', 'Taksi çağır')}${dg('yaz', 'love_letter', 'Bize yaz')}${dg('hakkinda', 'dolphin', 'Hakkında ve kaynaklar')}`,
+  daha: () => `<h2>Daha neler var?</h2>${dg('duyuru', 'duyuru', 'Resmî duyurular')}${dg('tekne', 'motor_boat', 'Tekne kirala')}${dg('yat', 'sailboat', 'Özel yat turu')}${dg('taksi', 'taxi', 'Taksi çağır')}${dg('yaz', 'love_letter', 'Bize yaz')}${dg('hakkinda', 'dolphin', 'Hakkında ve kaynaklar')}`,
   tekne: d => isletmeEkrani(d, 'tekne', 'Tekne kirala', 'motor_boat', 'Kaptanlar, kalkış yeri ve kişi sayısı burada olacak. Daha kimseyi eklemedik.', 'Kaptanı ara'),
   yat: d => isletmeEkrani(d, 'yat', 'Özel yat turu', 'sailboat', 'Rota, süre, kalkış yeri ve telefon burada olacak. Daha kayıt toplamadık.', 'Tur için ara'),
   taksi: d => isletmeEkrani(d, 'taksi', 'Taksi çağır', 'taxi', 'Duraklar burada çıkacak, tek dokunuşla arayacaksın. Daha doğrulanmış numara yok.', 'Taksiyi ara'),
