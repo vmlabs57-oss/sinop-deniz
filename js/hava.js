@@ -12,6 +12,8 @@ export const KAYNAKLAR = {
     ['met.no', 'https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=42.03&lon=35.15']],
   dalga: [['ECMWF', dz('ecmwf_wam025')], ['Météo-France', dz('meteofrance_wave')], ['DWD', dz('dwd_gwam')]],
   su: `https://marine-api.open-meteo.com/v1/marine?${DENIZ}&current=sea_surface_temperature&${TZ}`,
+  // Yalnız ekrandaki hava kartı için; öneri kuralına girmez.
+  bilgi: `https://api.open-meteo.com/v1/forecast?${KARA}&current=temperature_2m,relative_humidity_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Europe%2FIstanbul&${TZ}`,
 };
 const ANAHTAR = 'sinop-hava-2';
 const s = v => (Number.isFinite(v) ? v : null);
@@ -39,6 +41,12 @@ function yonOrt(a) {
   if (!a.length) return null;
   const r = Math.PI / 180, x = ort(a.map(d => Math.cos(d * r))), y = ort(a.map(d => Math.sin(d * r)));
   return (Math.atan2(y, x) / r + 360) % 360;
+}
+
+function gunlukBilgi(j, simdi) {
+  const a = j?.current, g = j?.daily ?? {};
+  if (!a || !gecerli({ zaman: sn(a.time) }, simdi)) return null;
+  return { sicaklik: s(a.temperature_2m), nem: s(a.relative_humidity_2m), kod: s(a.weather_code), gece: a.is_day === 0, gunKod: s(g.weather_code?.[0]), enb: s(g.temperature_2m_max?.[0]), enk: s(g.temperature_2m_min?.[0]) };
 }
 
 export function birlestir(ruzgarlar, dalgalar, su, simdi) {
@@ -80,16 +88,17 @@ const taze = (kayit, v, simdi) => kayit && simdi - kayit.alindi < AYAR.onbellekD
 
 export async function havaAl({ getir, depo, simdi }) {
   const kayit = oku(depo, ANAHTAR);
-  if (taze(kayit, kayit?.hava, simdi)) return { hava: kayit.hava, kaynak: 'onbellek' };
+  if (taze(kayit, kayit?.hava, simdi)) return { hava: kayit.hava, bilgi: kayit.bilgi ?? null, kaynak: 'onbellek' };
   const dene = (u, f) => cek(getir, u).then(f).catch(() => null); // bir kaynak çökerse ötekiler yeter
-  const [R, D, su] = await Promise.all([
+  const [R, D, su, bilgi] = await Promise.all([
     Promise.all(KAYNAKLAR.ruzgar.map(([ad, u]) => dene(u, j => (ad === 'met.no' ? metnoRuzgar(j, simdi) : openMeteoRuzgar(j, ad))))),
     Promise.all(KAYNAKLAR.dalga.map(([ad, u]) => dene(u, j => denizKaynak(j, ad)))),
     dene(KAYNAKLAR.su, j => j?.current?.sea_surface_temperature),
+    dene(KAYNAKLAR.bilgi, j => gunlukBilgi(j, simdi)),
   ]);
   const hava = birlestir(R, D, su, simdi);
-  if (hava) { yaz(depo, ANAHTAR, { alindi: simdi, hava }); return { hava, kaynak: 'ag' }; }
-  return kayit && gecerli(kayit.hava, simdi) ? { hava: kayit.hava, kaynak: 'onbellek' } : { hava: null, kaynak: 'yok' };
+  if (hava) { yaz(depo, ANAHTAR, { alindi: simdi, hava, bilgi }); return { hava, bilgi, kaynak: 'ag' }; }
+  return kayit && gecerli(kayit.hava, simdi) ? { hava: kayit.hava, bilgi: bilgi ?? kayit.bilgi ?? null, kaynak: 'onbellek' } : { hava: null, bilgi, kaynak: 'yok' };
 }
 
 // Seçilen yerin kendi koordinatındaki tahmin (bilgi notu; öneri kuralına girmez).
