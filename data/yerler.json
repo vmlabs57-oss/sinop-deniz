@@ -1,0 +1,1032 @@
+{
+ "deneme": true,
+ "yerler": [
+  {
+   "id": "hurma-dibi",
+   "ad": "Hurma Dibi",
+   "ilce": "Gerze",
+   "enlem": 41.79842,
+   "boylam": 35.19452,
+   "durum": "onerilir",
+   "aday": false,
+   "kuzey": false,
+   "not_": "",
+   "zemin": "Taşlı/çakıllı; deniz ayakkabısı (gezi sitesi); blog: çakıl-kum",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Merkezden yürüme; blog: 40 araç otopark",
+   "issiz_not": "",
+   "tesis": "Yüzme sınır şamandırası, sınırlı şezlong; blog: kafe, kabin, duş, WC",
+   "cankurtaran": "2024: 1; 2026 resmî listede",
+   "uyari": "Resmî yüzme alanı listesinde (2024-2026)",
+   "f": {
+    "K": 0.1,
+    "KKD": 0.1,
+    "KD": 0.1,
+    "DKD": 0.2,
+    "D": 0.3,
+    "DGD": 30.0,
+    "GD": 14.9,
+    "GGD": 4.3,
+    "G": 0.9,
+    "GGB": 0.6,
+    "GB": 0.3,
+    "BGB": 0.2,
+    "B": 0.2,
+    "BKB": 0.2,
+    "KB": 0.1,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.gerzeninsesi.com/haber/gerzede-guvenli-yuzme-alanlari-belirlendi-yasak-bolgeler-aciklandi-15883.html",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.gerze.gov.tr/gerze-ilce-yuzme-alanlari-ve-alinacak-tedbirlerle-ilgili-kararlar",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.rotasenin.com/gerze-plajlari",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.memleketimdijital.com/sinop/gerze/blog/memleketim-gerze-sinop-gezilecek-yerler",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.sinop.gov.tr/sinop-ili-14-temmuz-2025-tarihli-deniz-suyu-numune-sonuclari",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": "2026-06-19"
+  },
+  {
+   "id": "kirazlibahce",
+   "ad": "Kirazlıbahçe",
+   "ilce": "Türkeli",
+   "enlem": 41.94632,
+   "boylam": 34.34965,
+   "durum": "uyarili",
+   "aday": false,
+   "kuzey": true,
+   "not_": "10.08.2026 sert rüzgârda ölümlü boğulma yaşandı.",
+   "zemin": "Kum (kıyı ve taban); boyut çelişkili 8-10 m x 200-250 m / 5 m x 250 m",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "",
+   "issiz_not": "",
+   "tesis": "Kabin, WC, duş, yemek, engelli erişimi, otopark (tarihsiz rehber)",
+   "cankurtaran": "2026 cankurtaranlı alan ilan edildi",
+   "uyari": "10.08.2026 sert rüzgârda ölümlü boğulma",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 30.0,
+    "D": 1.0,
+    "DGD": 0.3,
+    "GD": 0.2,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.1,
+    "GB": 0.1,
+    "BGB": 0.2,
+    "B": 0.3,
+    "BKB": 0.3,
+    "KB": 0.5,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.mersinhaber.com/haber-turkelide-guvenli-yuzme-alanlari-aciklandi-snop/680634",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.360rehber.com/turkeli-gezilecek-yerler/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.yenibakishaber.com/serinlemek-amaciyla-denize-giren-yasli-adam-hayatini-kaybetti",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": "2026-06-22"
+  },
+  {
+   "id": "karakum",
+   "ad": "Karakum",
+   "ilce": "Merkez",
+   "enlem": 42.01529,
+   "boylam": 35.19151,
+   "durum": "dogrulanmamis",
+   "aday": true,
+   "kuzey": false,
+   "not_": "Taşlı bölüm yorumlarının hangi Karakum noktasına ait olduğu doğrulanmadı.",
+   "zemin": "İnce siyah volkanik kum (resmî) / su içi taşlık (kullanıcılar)",
+   "deniz_ici": "Girişte çakıl, 2 m sonra büyük taş; derinlik çelişkili",
+   "derinlesme": "",
+   "ulasim": "Merkeze ~2-4 km, minibüs; park zor",
+   "issiz_not": "",
+   "tesis": "Kafe, şezlong; ücret çelişkili (ücretsiz / 75 TL)",
+   "cankurtaran": "Kayıtlı değil",
+   "uyari": "Taş yorumlarının hangi Karakum noktasına ait olduğu doğrulanmalı",
+   "f": {
+    "K": 0.1,
+    "KKD": 0.1,
+    "KD": 0.2,
+    "DKD": 0.7,
+    "D": 1.1,
+    "DGD": 30.0,
+    "GD": 30.0,
+    "GGD": 30.0,
+    "G": 22.2,
+    "GGB": 15.6,
+    "GB": 11.3,
+    "BGB": 7.1,
+    "B": 5.5,
+    "BKB": 0.6,
+    "KB": 0.3,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://sinop.ktb.gov.tr/TR-74907/deniz-turizmi.html",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://yandex.com.tr/maps/org/karakum_ozel_idare_plaji/157833104667/reviews/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.enuygun.com/bilgi/sinop-plajlari/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.enuygun.com/bilgi/sinop-ta-denize-girilecek-yerler/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://divepal.app/dalis-noktalari/karakum-plaji-sinop",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "karakum-tatil",
+   "ad": "Karakum Tatil Köyü",
+   "ilce": "Merkez",
+   "enlem": 42.01645,
+   "boylam": 35.18274,
+   "durum": "dogrulanmamis",
+   "aday": true,
+   "kuzey": false,
+   "not_": "2026’da boğulma tehlikesi haberi var.",
+   "zemin": "Kumsal",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Enver Bahadır Cad. 20 m",
+   "issiz_not": "",
+   "tesis": "Kamu işletmesi, piknik/kamp",
+   "cankurtaran": "Özel İdare tesisi 2026 listede (özet)",
+   "uyari": "Boğulma tehlikesi haberi (2026, özet)",
+   "f": {
+    "K": 0.1,
+    "KKD": 0.1,
+    "KD": 0.2,
+    "DKD": 0.5,
+    "D": 1.8,
+    "DGD": 30.0,
+    "GD": 30.0,
+    "GGD": 30.0,
+    "G": 22.1,
+    "GGB": 15.1,
+    "GB": 10.0,
+    "BGB": 6.3,
+    "B": 4.6,
+    "BKB": 0.9,
+    "KB": 0.2,
+    "KKB": 0.2
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.sinop.gov.tr/sinop-ili-merkez-ilce-yuzme-alanlari-hakkinda-2026",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.openstreetmap.org/way/1483781685",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "mobil",
+   "ad": "Mobil",
+   "ilce": "Merkez",
+   "enlem": 42.01278,
+   "boylam": 35.12058,
+   "durum": "dogrulanmamis",
+   "aday": true,
+   "kuzey": false,
+   "not_": "",
+   "zemin": "İnce kum",
+   "deniz_ici": "Sığ, geç derinleşiyor",
+   "derinlesme": "",
+   "ulasim": "Samsun yolu girişi",
+   "issiz_not": "",
+   "tesis": "Ücretli WC/duş; kulüpte şezlong 150-250 TL (2024)",
+   "cankurtaran": "Kaynaklar çelişiyor: Enuygun ve 2026 özeti var",
+   "uyari": "",
+   "f": {
+    "K": 0.2,
+    "KKD": 0.2,
+    "KD": 0.3,
+    "DKD": 2.5,
+    "D": 6.5,
+    "DGD": 30.0,
+    "GD": 30.0,
+    "GGD": 30.0,
+    "G": 14.8,
+    "GGB": 3.6,
+    "GB": 0.7,
+    "BGB": 0.3,
+    "B": 0.2,
+    "BKB": 0.2,
+    "KB": 0.1,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.enuygun.com/bilgi/sinop-ta-denize-girilecek-yerler/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.kampyerleri.org/sinopta-denize-girilecek-18-plaj-sinop-plajlari-2024-listesi/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.sinop.gov.tr/sinop-ili-merkez-ilce-yuzme-alanlari-hakkinda-2026",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "dsi",
+   "ad": "DSİ",
+   "ilce": "Merkez",
+   "enlem": 42.00636,
+   "boylam": 35.11644,
+   "durum": "dogrulanmamis",
+   "aday": true,
+   "kuzey": false,
+   "not_": "2026 yazında boğulma olayı haberi var.",
+   "zemin": "Kum; ~200 m x 35 m (eski)",
+   "deniz_ici": "Sığ, dalgasız (eski)",
+   "derinlesme": "",
+   "ulasim": "",
+   "issiz_not": "",
+   "tesis": "Şezlong, duş, kabin, yemek, konaklama; kartlı",
+   "cankurtaran": "",
+   "uyari": "2026 yazında boğulma olayı (özet)",
+   "f": {
+    "K": 0.3,
+    "KKD": 0.8,
+    "KD": 1.6,
+    "DKD": 3.7,
+    "D": 30.0,
+    "DGD": 30.0,
+    "GD": 30.0,
+    "GGD": 30.0,
+    "G": 13.9,
+    "GGB": 2.2,
+    "GB": 0.3,
+    "BGB": 0.2,
+    "B": 0.1,
+    "BKB": 0.1,
+    "KB": 0.1,
+    "KKB": 0.2
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.kampyerleri.org/sinopta-denize-girilecek-18-plaj-sinop-plajlari-2024-listesi/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "http://www.hepsiyesil.com/detail.php?id=310",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.vitrinhaber.com/sinop-dsi-plajinda-bogulma-vakasi",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "belediye",
+   "ad": "Belediye",
+   "ilce": "Merkez",
+   "enlem": 42.01677,
+   "boylam": 35.13307,
+   "durum": "dogrulanmamis",
+   "aday": true,
+   "kuzey": false,
+   "not_": "",
+   "zemin": "İnce kum ve çakıl",
+   "deniz_ici": "Sığ",
+   "derinlesme": "",
+   "ulasim": "Yürüme mesafesi",
+   "issiz_not": "",
+   "tesis": "Ücret çelişkili; dar kamp, zayıf WC",
+   "cankurtaran": "",
+   "uyari": "",
+   "f": {
+    "K": 0.1,
+    "KKD": 0.1,
+    "KD": 0.1,
+    "DKD": 0.1,
+    "D": 3.8,
+    "DGD": 30.0,
+    "GD": 30.0,
+    "GGD": 30.0,
+    "G": 17.8,
+    "GGB": 8.2,
+    "GB": 2.2,
+    "BGB": 1.0,
+    "B": 0.3,
+    "BKB": 0.3,
+    "KB": 0.2,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.enuygun.com/bilgi/sinop-ta-denize-girilecek-yerler/",
+     "tarih": "2026-11"
+    },
+    {
+     "url": "https://www.kampyerleri.org/sinopta-denize-girilecek-18-plaj-sinop-plajlari-2024-listesi/",
+     "tarih": "2026-11"
+    },
+    {
+     "url": "https://www.rotasenin.com/sinop-kamp-alanlari",
+     "tarih": "2026-11"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "yuvam",
+   "ad": "Yuvam",
+   "ilce": "Merkez",
+   "enlem": 42.01676,
+   "boylam": 35.13292,
+   "durum": "dogrulanmamis",
+   "aday": true,
+   "kuzey": false,
+   "not_": "Özel tesis.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "",
+   "issiz_not": "",
+   "tesis": "Çadır ve apart (Üçüncüoğlu kaydı)",
+   "cankurtaran": "Kayıtlı değil; bayrak sistemi var",
+   "uyari": "",
+   "f": {
+    "K": 0.1,
+    "KKD": 0.1,
+    "KD": 0.1,
+    "DKD": 0.1,
+    "D": 3.8,
+    "DGD": 30.0,
+    "GD": 30.0,
+    "GGD": 30.0,
+    "G": 17.8,
+    "GGB": 8.2,
+    "GB": 2.2,
+    "BGB": 1.0,
+    "B": 0.3,
+    "BKB": 0.3,
+    "KB": 0.2,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.kampyerleri.org/sinop-kamp-alanlari/",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "mavi-ay",
+   "ad": "Mavi Ay",
+   "ilce": "Merkez",
+   "enlem": 42.01765,
+   "boylam": 35.12855,
+   "durum": "dogrulanmamis",
+   "aday": true,
+   "kuzey": false,
+   "not_": "Özel tesis.",
+   "zemin": "Kumlu, kayasız",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "",
+   "issiz_not": "",
+   "tesis": "Ücretli; açıkta soğuk duş",
+   "cankurtaran": "",
+   "uyari": "",
+   "f": {
+    "K": 0.1,
+    "KKD": 0.1,
+    "KD": 0.1,
+    "DKD": 0.1,
+    "D": 3.8,
+    "DGD": 30.0,
+    "GD": 30.0,
+    "GGD": 30.0,
+    "G": 17.8,
+    "GGB": 8.2,
+    "GB": 2.2,
+    "BGB": 1.0,
+    "B": 0.3,
+    "BKB": 0.3,
+    "KB": 0.2,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.enuygun.com/bilgi/sinop-ta-denize-girilecek-yerler/",
+     "tarih": "2026-11-06"
+    },
+    {
+     "url": "https://www.rotasenin.com/sinop-kamp-alanlari",
+     "tarih": "2026-11-06"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "ayancik-iskele",
+   "ad": "Ayancık İskele",
+   "ilce": "Ayancık",
+   "enlem": 41.94732,
+   "boylam": 34.57994,
+   "durum": "dogrulanmamis",
+   "aday": true,
+   "kuzey": true,
+   "not_": "29.07.2026 rüzgâr uyarısı verilmişti.",
+   "zemin": "Çakıl, 4-5 m x 100-150 m; başka liste 630 m x 40 m gri çakıllı kum (özet)",
+   "deniz_ici": "Kıyıdan yavaş derinleşiyor (özet)",
+   "derinlesme": "",
+   "ulasim": "",
+   "issiz_not": "",
+   "tesis": "WC, yemek, otopark",
+   "cankurtaran": "2 (2024); 2025'te hizmet",
+   "uyari": "29.07.2026 rüzgâr uyarısı",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 30.0,
+    "D": 0.4,
+    "DGD": 0.2,
+    "GD": 0.1,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.1,
+    "GB": 0.2,
+    "BGB": 0.3,
+    "B": 0.8,
+    "BKB": 7.1,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.360rehber.com/ayancik-gezilecek-yerler/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.ayancikgazetesi.com/ayancik-plajlarinda-yogunluk-yasaniyor/74768",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.ayancikgazetesi.com/ayancik-sahillerinde-cankurtaran-hizmeti-basladi/80955",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.mersinhaber.com/haber-sinop-ayancikta-olumsuz-hava-sartlari-nedeniyle-denize-girmek-yasaklandi/723705",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "akliman",
+   "ad": "Akliman",
+   "ilce": "Merkez",
+   "enlem": 42.03875,
+   "boylam": 35.04905,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "Rip akıntısı; 2025 ve 2026’da tekrarlayan yasaklar.",
+   "zemin": "Kumsal, kilometrelerce, 15-20 m geniş",
+   "deniz_ici": "Sığ (özet)",
+   "derinlesme": "",
+   "ulasim": "Yol 5 m, otopark 153 m; merkeze ~9 km (özet)",
+   "issiz_not": "",
+   "tesis": "Araç girişi 27 TL (özet, tarihsiz)",
+   "cankurtaran": "2026: 2. ve 3. Bölge listede (yalnız özet)",
+   "uyari": "Rip ve boğulma yoğun; 2025 ve 2026 tekrarlayan yasaklar",
+   "f": {
+    "K": 1.5,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 30.0,
+    "D": 10.1,
+    "DGD": 5.0,
+    "GD": 0.9,
+    "GGD": 0.3,
+    "G": 0.2,
+    "GGB": 0.1,
+    "GB": 0.1,
+    "BGB": 0.1,
+    "B": 0.1,
+    "BKB": 0.2,
+    "KB": 0.4,
+    "KKB": 0.7
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://sinop.ktb.gov.tr/TR-74907/deniz-turizmi.html",
+     "tarih": "2026"
+    },
+    {
+     "url": "https://www.openstreetmap.org/way/205728007",
+     "tarih": "2026"
+    },
+    {
+     "url": "https://www.sinop.gov.tr/sinop-ili-merkez-ilce-yuzme-alanlari-hakkinda-2026",
+     "tarih": "2026"
+    },
+    {
+     "url": "https://www.birgun.net/haber/sinop-ta-yarin-bazi-bolgelerde-denize-girilmesi-yasaklandi-725084",
+     "tarih": "2026"
+    },
+    {
+     "url": "https://ankahaber.net/haber/detay/sinopta_bogulan_gencten_aci_haber_geldi_250257",
+     "tarih": "2026"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "kumkapi",
+   "ad": "Kumkapı",
+   "ilce": "Merkez",
+   "enlem": 42.02568,
+   "boylam": 35.14033,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "Kuzey sahili yasakları; rip bölgesi.",
+   "zemin": "Bir yanı taşlık",
+   "deniz_ici": "Yer yer sığ, yer yer akıntılı ve derin",
+   "derinlesme": "",
+   "ulasim": "Asfalt 16 m, otopark 81 m, durak 119 m",
+   "issiz_not": "",
+   "tesis": "WC, duş, kafe, şezlong; ücretsiz giriş",
+   "cankurtaran": "2026 listede (özet)",
+   "uyari": "2025 boğulma tehlikesi; Akliman-Kumkapı rip bölgesi",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 0.7,
+    "D": 0.2,
+    "DGD": 0.2,
+    "GD": 0.1,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.1,
+    "GB": 0.2,
+    "BGB": 0.6,
+    "B": 4.7,
+    "BKB": 8.0,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.kampyerleri.org/sinopta-denize-girilecek-18-plaj-sinop-plajlari-2024-listesi/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.enuygun.com/bilgi/sinop-plajlari/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.sinop.gov.tr/sinop-ili-merkez-ilce-yuzme-alanlari-hakkinda-2026",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.haber57.com.tr/sinopta-2-kisi-bogulma-tehlikesi-gecirdi",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.openstreetmap.org/way/114833839",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "sarikum",
+   "ad": "Sarıkum",
+   "ilce": "Merkez",
+   "enlem": 42.020677,
+   "boylam": 34.902306,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "Koruma alanı yasak listesinde; kuzey sahili yasakları.",
+   "zemin": "İnce kum (kıyı ve su içi, 2017)",
+   "deniz_ici": "Berrak, serin, yosunsuz (2017); rüzgârda dalgalı",
+   "derinlesme": "",
+   "ulasim": "Merkeze 21-25 km; bozuk, taşlı yol; köye minibüs (özet)",
+   "issiz_not": "",
+   "tesis": "WC, duş, kabin, market yok",
+   "cankurtaran": "",
+   "uyari": "Koruma alanı 25.06.2025 yasak listesinde; 2026 kuzey yasakları",
+   "f": {
+    "K": 30.0,
+    "KKD": 8.3,
+    "KD": 0.8,
+    "DKD": 0.3,
+    "D": 0.2,
+    "DGD": 0.1,
+    "GD": 0.1,
+    "GGD": 0.1,
+    "G": 0.2,
+    "GGB": 0.4,
+    "GB": 8.3,
+    "BGB": 23.8,
+    "B": 30.0,
+    "BKB": 30.0,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.kampyerleri.org/sinopta-denize-girilecek-18-plaj-sinop-plajlari-2024-listesi/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://sinop.ktb.gov.tr/TR-74907/deniz-turizmi.html",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.enuygun.com/bilgi/sinop-ta-denize-girilecek-yerler/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://ozgurcephoto.wordpress.com/2018/05/06/sarikum-sinop/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.iscihaber.net/sinop/sinopta-suya-girmek-yasaklandi/166269",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.birgun.net/haber/sinop-ta-yarin-bazi-bolgelerde-denize-girilmesi-yasaklandi-725084",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "hamsilos",
+   "ad": "Hamsilos",
+   "ilce": "Merkez",
+   "enlem": 42.06027,
+   "boylam": 35.04334,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "Kuzey sahili yasaklarının içinde.",
+   "zemin": "Çoğu kayalık; çakıl/kum ceplerinden giriş",
+   "deniz_ici": "Rehbere göre gerçek plaj yok, aniden derinleşiyor (özet)",
+   "derinlesme": "",
+   "ulasim": "Akliman dolmuşu / minibüs",
+   "issiz_not": "",
+   "tesis": "Tabiat parkı, piknik; ücret çelişkili (ücretsiz, 60-180 TL)",
+   "cankurtaran": "",
+   "uyari": "Kuzey yasaklarında; kamp izni çelişkili",
+   "f": {
+    "K": 0.0,
+    "KKD": 0.0,
+    "KD": 0.0,
+    "DKD": 0.0,
+    "D": 0.0,
+    "DGD": 0.2,
+    "GD": 0.2,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.1,
+    "GB": 0.1,
+    "BGB": 0.1,
+    "B": 0.2,
+    "BKB": 0.0,
+    "KB": 0.0,
+    "KKB": 0.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://sinop.ktb.gov.tr/TR-74907/deniz-turizmi.html",
+     "tarih": "2025"
+    },
+    {
+     "url": "https://www.kampyerleri.org/sinopta-denize-girilecek-18-plaj-sinop-plajlari-2024-listesi/",
+     "tarih": "2025"
+    },
+    {
+     "url": "https://www.enuygun.com/bilgi/sinop-ta-denize-girilecek-yerler/",
+     "tarih": "2025"
+    },
+    {
+     "url": "https://www.gezipedia.net/1065-hamsilos-koyu.html",
+     "tarih": "2025"
+    },
+    {
+     "url": "https://www.openstreetmap.org/node/11403617524",
+     "tarih": "2025"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "idemli",
+   "ad": "İdemli",
+   "ilce": "Gerze",
+   "enlem": 41.76013,
+   "boylam": 35.21785,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": false,
+   "not_": "2026 yasak listesinde.",
+   "zemin": "Blog: doğal taşlı plaj, çam koruluğu",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Blog: ~10 km, minibüs",
+   "issiz_not": "",
+   "tesis": "Blog: piknik, WC, otopark (doğrulanmadı)",
+   "cankurtaran": "Yok (2024 tehlikeli)",
+   "uyari": "2026 YASAK (viyadükler altı)",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 30.0,
+    "D": 30.0,
+    "DGD": 30.0,
+    "GD": 0.8,
+    "GGD": 0.2,
+    "G": 0.2,
+    "GGB": 0.1,
+    "GB": 0.1,
+    "BGB": 0.1,
+    "B": 0.2,
+    "BKB": 0.4,
+    "KB": 1.0,
+    "KKB": 4.4
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.gerze.gov.tr/kurumlar/gerze.gov.tr/Duyurular/2024/HAZIRAN/006-_1_.pdf",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.gerzeninsesi.com/haber/gerzede-guvenli-yuzme-alanlari-belirlendi-yasak-bolgeler-aciklandi-15883.html",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.memleketimdijital.com/sinop/gerze/blog/memleketim-gerze-sinop-gezilecek-yerler",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "dereyeri",
+   "ad": "Dereyeri",
+   "ilce": "Gerze",
+   "enlem": 41.82577,
+   "boylam": 35.1664,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": false,
+   "not_": "2026 yasak listesinde.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "Yok (2024)",
+   "uyari": "2024 tehlikeli; 2026 YASAK",
+   "f": {
+    "K": 21.3,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 30.0,
+    "D": 30.0,
+    "DGD": 30.0,
+    "GD": 1.6,
+    "GGD": 0.3,
+    "G": 0.2,
+    "GGB": 0.1,
+    "GB": 0.1,
+    "BGB": 0.1,
+    "B": 0.2,
+    "BKB": 0.3,
+    "KB": 1.0,
+    "KKB": 15.7
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.gerze.gov.tr/kurumlar/gerze.gov.tr/Duyurular/2024/HAZIRAN/006-_1_.pdf",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.gerzeninsesi.com/haber/gerzede-guvenli-yuzme-alanlari-belirlendi-yasak-bolgeler-aciklandi-15883.html",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.rotasenin.com/gerze-plajlari",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "harzana",
+   "ad": "Harzana",
+   "ilce": "Ayancık",
+   "enlem": 41.94349,
+   "boylam": 34.71934,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "24.06.2024’te yüzmeye izin verilmedi; sonraki durum bulunamadı.",
+   "zemin": "Kum; 10 m x 350 m (bazı siteler 500 m ince kum)",
+   "deniz_ici": "Karadeniz dalgasına açık",
+   "derinlesme": "",
+   "ulasim": "Ayancık'a 11 km",
+   "issiz_not": "",
+   "tesis": "Küçük dükkân, kamp; araç girişi 120 TL (2025)",
+   "cankurtaran": "Yok (2024)",
+   "uyari": "24.06.2024: yüzmeye izin yok; 13.07.2020 rip akıntısında 3 ölüm",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 12.1,
+    "D": 0.5,
+    "DGD": 0.2,
+    "GD": 0.1,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.1,
+    "GB": 0.2,
+    "BGB": 0.5,
+    "B": 2.2,
+    "BKB": 30.0,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://blog.obilet.com/sinop-plajlari/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.ayancikgazetesi.com/ayancik-plajlarinda-yogunluk-yasaniyor/74768",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "http://abanagazetesi.org/ayancik-baba-ve-2-oglu-boguldu/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  }
+ ]
+}
