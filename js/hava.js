@@ -5,8 +5,10 @@ import { AYAR } from './ayar.js';
 const TZ = 'timeformat=unixtime';
 const KARA = 'latitude=42.03&longitude=35.15', DENIZ = 'latitude=42.15&longitude=35.15';
 const RUZGAR_ALAN = 'current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m';
-const om = m => `https://api.open-meteo.com/v1/forecast?${KARA}&${RUZGAR_ALAN}&models=${m}&${TZ}`;
-const dz = m => `https://marine-api.open-meteo.com/v1/marine?${DENIZ}&current=wave_height,wave_direction,swell_wave_height,swell_wave_direction&models=${m}&${TZ}`;
+const SAATLIK = 'forecast_days=2';
+const om = m => `https://api.open-meteo.com/v1/forecast?${KARA}&${RUZGAR_ALAN}&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&${SAATLIK}&models=${m}&${TZ}`;
+const DALGA_ALAN = 'wave_height,wave_direction,swell_wave_height,swell_wave_direction';
+const dz = m => `https://marine-api.open-meteo.com/v1/marine?${DENIZ}&current=${DALGA_ALAN}&hourly=${DALGA_ALAN}&${SAATLIK}&models=${m}&${TZ}`;
 export const KAYNAKLAR = {
   ruzgar: [['ECMWF', om('ecmwf_ifs025')], ['ICON', om('icon_seamless')], ['GFS', om('gfs_seamless')], ['Météo-France', om('meteofrance_seamless')],
     ['met.no', 'https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=42.03&lon=35.15']],
@@ -15,7 +17,7 @@ export const KAYNAKLAR = {
   // Yalnız ekrandaki hava kartı için; öneri kuralına girmez.
   bilgi: `https://api.open-meteo.com/v1/forecast?${KARA}&current=temperature_2m,relative_humidity_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Europe%2FIstanbul&${TZ}`,
 };
-const ANAHTAR = 'sinop-hava-2';
+const ANAHTAR = 'sinop-hava-3';
 const s = v => (Number.isFinite(v) ? v : null);
 const sn = v => (Number.isFinite(v) ? v * 1000 : null);
 
@@ -32,6 +34,28 @@ export function metnoRuzgar(j, simdi) {
 export function denizKaynak(j, ad) {
   const b = j?.current ?? {};
   return { ad, dalga: s(b.wave_height), dalgaYon: s(b.wave_direction), olu: s(b.swell_wave_height), oluYon: s(b.swell_wave_direction), zaman: sn(b.time) };
+}
+
+// Saatlik tahminden tek bir saati "o anki ölçüm" biçimine çevirir.
+function saatte(j, t) {
+  const i = j?.hourly?.time?.indexOf(t / 1000) ?? -1;
+  return i < 0 ? null : { current: { time: t / 1000, ...Object.fromEntries(Object.entries(j.hourly).filter(([k]) => k !== 'time').map(([k, v]) => [k, v[i]])) } };
+}
+function metnoSaatte(j, t) {
+  const x = (j?.properties?.timeseries ?? []).find(x => Date.parse(x.time) === t);
+  return x ? metnoRuzgar({ properties: { timeseries: [x] } }, t) : null;
+}
+
+// Günün plan saatleri (Türkiye saati). Hepsi geçtiyse yarınınkiler.
+const PLAN = [['Sabah', 9], ['Öğle', 13], ['Akşamüstü', 17]];
+export const PLAN_PAYI = 2 * 3_600_000; // saati bu kadar geçen dilim artık gösterilmez
+export function dilimler(simdi) {
+  for (const [gun, ek] of [['Bugün', 0], ['Yarın', 1]]) {
+    const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(simdi + ek * 86_400_000);
+    const L = PLAN.map(([ad, saat]) => ({ ad, gun, saat, t: Date.parse(`${ymd}T${String(saat).padStart(2, '0')}:00:00+03:00`) })).filter(x => x.t >= simdi - PLAN_PAYI);
+    if (L.length) return L;
+  }
+  return [];
 }
 
 const sayilar = (L, a) => L.map(x => x[a]).filter(Number.isFinite);
@@ -88,17 +112,24 @@ const taze = (kayit, v, simdi) => kayit && simdi - kayit.alindi < AYAR.onbellekD
 
 export async function havaAl({ getir, depo, simdi }) {
   const kayit = oku(depo, ANAHTAR);
-  if (taze(kayit, kayit?.hava, simdi)) return { hava: kayit.hava, bilgi: kayit.bilgi ?? null, kaynak: 'onbellek' };
+  if (taze(kayit, kayit?.hava, simdi)) return { hava: kayit.hava, bilgi: kayit.bilgi ?? null, plan: kayit.plan ?? [], kaynak: 'onbellek' };
   const dene = (u, f) => cek(getir, u).then(f).catch(() => null); // bir kaynak çökerse ötekiler yeter
-  const [R, D, su, bilgi] = await Promise.all([
-    Promise.all(KAYNAKLAR.ruzgar.map(([ad, u]) => dene(u, j => (ad === 'met.no' ? metnoRuzgar(j, simdi) : openMeteoRuzgar(j, ad))))),
-    Promise.all(KAYNAKLAR.dalga.map(([ad, u]) => dene(u, j => denizKaynak(j, ad)))),
+  const [Rj, Dj, su, bilgi] = await Promise.all([
+    Promise.all(KAYNAKLAR.ruzgar.map(([, u]) => dene(u, j => j))),
+    Promise.all(KAYNAKLAR.dalga.map(([, u]) => dene(u, j => j))),
     dene(KAYNAKLAR.su, j => j?.current?.sea_surface_temperature),
     dene(KAYNAKLAR.bilgi, j => gunlukBilgi(j, simdi)),
   ]);
-  const hava = birlestir(R, D, su, simdi);
-  if (hava) { yaz(depo, ANAHTAR, { alindi: simdi, hava, bilgi }); return { hava, bilgi, kaynak: 'ag' }; }
-  return kayit && gecerli(kayit.hava, simdi) ? { hava: kayit.hava, bilgi: bilgi ?? kayit.bilgi ?? null, kaynak: 'onbellek' } : { hava: null, bilgi, kaynak: 'yok' };
+  const ruzgarlar = f => KAYNAKLAR.ruzgar.map(([ad], i) => Rj[i] && f(Rj[i], ad));
+  const dalgalar = f => KAYNAKLAR.dalga.map(([ad], i) => Dj[i] && f(Dj[i], ad));
+  const hava = birlestir(
+    ruzgarlar((j, ad) => (ad === 'met.no' ? metnoRuzgar(j, simdi) : openMeteoRuzgar(j, ad))),
+    dalgalar((j, ad) => denizKaynak(j, ad)), su, simdi);
+  const plan = dilimler(simdi).map(d => ({ ...d, hava: birlestir(
+    ruzgarlar((j, ad) => (ad === 'met.no' ? metnoSaatte(j, d.t) : saatte(j, d.t) && openMeteoRuzgar(saatte(j, d.t), ad))),
+    dalgalar((j, ad) => saatte(j, d.t) && denizKaynak(saatte(j, d.t), ad)), su, d.t) }));
+  if (hava) { yaz(depo, ANAHTAR, { alindi: simdi, hava, bilgi, plan }); return { hava, bilgi, plan, kaynak: 'ag' }; }
+  return kayit && gecerli(kayit.hava, simdi) ? { hava: kayit.hava, bilgi: bilgi ?? kayit.bilgi ?? null, plan: kayit.plan ?? [], kaynak: 'onbellek' } : { hava: null, bilgi, plan: [], kaynak: 'yok' };
 }
 
 // Seçilen yerin kendi koordinatındaki tahmin (bilgi notu; öneri kuralına girmez).

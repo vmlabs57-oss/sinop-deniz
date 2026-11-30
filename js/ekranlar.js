@@ -1,7 +1,7 @@
 // Ekranlar: durum -> HTML. DOM'a dokunmaz. Kullanıcıya giden veri metni kacir() ile yazılır.
 import { AYAR } from './ayar.js';
 import { degerlendir, duyuruAktif } from './oneri.js';
-import { uzaklik } from './hava.js';
+import { uzaklik, PLAN_PAYI } from './hava.js';
 
 export const AD = { K: 'Yıldız', KD: 'Poyraz', D: 'Gündoğusu', GD: 'Keşişleme', G: 'Kıble', GB: 'Lodos', B: 'Günbatısı', KB: 'Karayel' };
 const SEKIZ = Object.keys(AD);
@@ -13,7 +13,7 @@ export const kacir = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp
 const bil = s => (s ? kacir(s) : 'bilinmiyor');
 const sayi = (v, b = 0) => (Number.isFinite(v) ? v.toFixed(b).replace('.', ',') : '?');
 const saat = t => new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(t);
-const ik = n => `<img class="ik" src="img/${n}.png" alt="">`;
+const ik = n => `<img class="ik" src="img/${n}.svg" alt="">`;
 
 export function sezonda(simdi) {
   const ag = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', month: '2-digit', day: '2-digit' }).format(simdi);
@@ -63,8 +63,15 @@ function havaKarti(d) {
     h ? cip('leaf_fluttering_in_wind', Number.isFinite(h.ruzgarYon) ? yonAdi(h.ruzgarYon) : '?', `${sayi(h.ruzgar)} km/sa`) : '',
     Number.isFinite(sicak) ? cip('thermometer', `${sayi(sicak)}°`, 'hava') : '',
     Number.isFinite(b?.nem) ? cip('droplet', `%${sayi(b.nem)}`, 'nem') : '',
-    h ? cip('water_wave', `${sayi(Math.max(h.dalga, h.olu), 1)} m`, Number.isFinite(h.su) ? `su ${sayi(h.su)}°` : 'dalga') : '',
   ].join('');
+  // Deniz verileri: ortalama büyük, kararda kullanılan en yüksek tahmin altında.
+  const dalgaCip = (resim, ad, v, yon, enb) => cip(resim, `${sayi(v, 1)} m`, [ad, Number.isFinite(yon) ? yonAdi(yon) : '', Number.isFinite(enb) && enb - v >= 0.05 ? `en çok ${sayi(enb, 1)}` : ''].filter(Boolean).join('<br>'));
+  const deniz = h ? [
+    dalgaCip('water_wave', 'ölü dalga', h.olu, h.oluYon, h.oluMax),
+    dalgaCip('dalga', 'dalga', h.dalga, h.dalgaYon, h.dalgaMax),
+    cip('thermometer', Number.isFinite(h.su) ? `${sayi(h.su)}°` : '?', 'su'),
+    cip('wind_face', Number.isFinite(h.hamle) ? `${sayi(h.hamle)} km/sa` : '?', ['ani rüzgâr', Number.isFinite(h.hamleMax) && h.hamleMax - h.hamle >= 1 ? `en çok ${sayi(h.hamleMax)}` : ''].filter(Boolean).join('<br>')),
+  ].join('') : '';
   const aralikGun = Number.isFinite(b?.enk) && Number.isFinite(b?.enb) ? `<small>bugün ${sayi(b.enk)}°–${sayi(b.enb)}°</small>` : '';
   const R = h?.kaynaklar?.ruzgar ?? [], D = h?.kaynaklar?.dalga ?? [];
   const aralik = (L, a, n = 0) => { const v = L.map(x => x[a]).filter(Number.isFinite); return v.length ? `${sayi(Math.min(...v), n)}–${sayi(Math.max(...v), n)}` : '?'; };
@@ -73,10 +80,33 @@ function havaKarti(d) {
 <p>${saat(h.zaman)} verisi${R.length ? `, ${R.length} rüzgâr ve ${D.length} dalga kaynağının ortalaması` : ''}.${h.ayrisma ? ` Kaynaklar ayrışıyor: rüzgâr ${aralik(R, 'hiz')} km/sa, dalga ${aralik(D, 'dalga', 1)} m. Kararı en yüksek tahmine göre veriyorum.` : ''}</p>
 <ul>${R.map(x => `<li>${kacir(x.ad)}: rüzgâr ${sayi(x.hiz)} km/sa${Number.isFinite(x.hamle) ? `, ani ${sayi(x.hamle)}` : ''}</li>`).join('')}${D.map(x => `<li>${kacir(x.ad)} dalga: ${sayi(x.dalga, 1)} m</li>`).join('')}</ul>
 <div class="iki">${dis(`https://www.windy.com/${knm}/35.150?${knm},35.150,10`, 'world_map', 'Windy’de aç')}${dis(`https://www.windguru.cz/map/?lat=${knm}&lon=35.150&zoom=10`, 'sailboat', 'Windguru’da bak')}</div></details>` : '';
-  return `<div class="gun"><div class="gun-ust">${ik(kod?.[1] ?? 'sun_behind_cloud')}<div><b>${kod?.[0] ?? 'Hava'}</b>${aralikGun}</div></div>${h ? '' : '<p>Güncel rüzgâr ve dalga gelmedi.</p>'}<div class="cipler">${cipler}</div>${ayrinti}</div>`;
+  return `<div class="gun"><div class="gun-ust">${ik(kod?.[1] ?? 'sun_behind_cloud')}<div><b>${kod?.[0] ?? 'Hava'}</b>${aralikGun}</div></div>${h ? '' : '<p>Güncel rüzgâr ve dalga gelmedi.</p>'}<div class="cipler">${cipler}</div>${deniz ? `<div class="cipler deniz">${deniz}</div>` : ''}${ayrinti}</div>`;
 }
 
-const kiyidaKal = s => `<div class="kart"><img class="ik dev" src="img/dolphin.png" alt=""><h2>${s.durum === 'kiyida_kal' ? 'Bugün kıyıda kal!' : 'Hava bilgisi yok'}</h2><p>${s.durum === 'kiyida_kal' ? `Deniz sert olabilir (en yüksek tahmin): ${kacir(s.neden)}.` : 'Güncel rüzgâr ve dalga gelmeden yer önermiyorum.'}</p></div>`;
+// Günün saatlerine göre uygun plaj ve koylar (öneri kuralının aynısı, o saatin tahminiyle).
+function gunPlani(d) {
+  const L = d.hava ? (d.plan ?? []).filter(x => x.t >= d.simdi.getTime() - PLAN_PAYI) : [];
+  if (!L.length) return '';
+  let dogrulanmamis = false;
+  const kartlar = L.map(x => {
+    const h = x.hava;
+    let ic = '<p>Bu saat için tahmin alınamadı.</p>', ozet = '';
+    if (h) {
+      ozet = `${yonAdi(h.ruzgarYon)} ${sayi(h.ruzgar)} km/sa, dalga ${sayi(h.dalga, 1)} m, ölü dalga ${sayi(h.olu, 1)} m`;
+      const s = degerlendir(d.veri.yerler, h, d.veri.duyurular.duyurular, new Date(x.t), d.konum);
+      if (s.durum === 'kiyida_kal') ic = `<p class="sert">Deniz sert (${kacir(s.neden)}): yüzme yok.</p>`;
+      else if (!s.liste.length) ic = '<p>Bu saatte uygun görünen yer yok.</p>';
+      else {
+        dogrulanmamis ||= s.liste.slice(0, 6).some(i => i.yer.durum === 'dogrulanmamis');
+        ic = `<div class="yerhap">${s.liste.slice(0, 6).map(i => `<button class="${i.seviye ? 'sari' : ''}" data-yer="${kacir(i.yer.id)}">${kacir(i.yer.ad)}${i.yer.durum === 'dogrulanmamis' ? ' *' : ''}</button>`).join('')}</div>${s.liste.length > 6 ? `<p><small>ve ${s.liste.length - 6} yer daha</small></p>` : ''}${s.ripUyarisi ? '<p class="sert">Kuzey kıyıda rip akıntısı riski.</p>' : ''}`;
+      }
+    }
+    return `<div class="dilim"><b>${x.ad} ${String(x.saat).padStart(2, '0')}:00</b><small>${ozet}</small>${ic}</div>`;
+  }).join('');
+  return `<section class="plan"><h3>${L[0].gun}, saat saat nereye?</h3>${kartlar}<p class="not">Tahmine göre; yola çıkmadan yeniden bak.${dogrulanmamis ? ' * doğrulanmadı.' : ''} Sarı: biraz rüzgâr ya da dalga alabilir.</p></section>`;
+}
+
+const kiyidaKal = s => `<div class="kart"><img class="ik dev" src="img/water_wave.svg" alt=""><h2>${s.durum === 'kiyida_kal' ? 'Bugün kıyıda kal!' : 'Hava bilgisi yok'}</h2><p>${s.durum === 'kiyida_kal' ? `Deniz sert olabilir (en yüksek tahmin): ${kacir(s.neden)}.` : 'Güncel rüzgâr ve dalga gelmeden yer önermiyorum.'}</p></div>`;
 
 const kotra = g => `<svg viewBox="0 0 250 190" width="${g}" aria-hidden="true"><path d="M124 12V128" stroke="#7a4a24" stroke-width="5"/><path d="M118 20L40 118H118Z" fill="#fffaf0" stroke="#1d3f8f" stroke-width="3"/><path d="M132 34L200 118H132Z" fill="#fffaf0" stroke="#1d3f8f" stroke-width="3"/><path d="M124 12l34 8-34 10Z" fill="#d7263d"/><path d="M22 128H228L196 166H58Z" fill="#a8642f"/><path d="M22 128H228L220 138H31Z" fill="#d7263d"/><path d="M31 138H220L212 147H39Z" fill="#fffaf0"/><path d="M0 168q16-12 32 0t32 0 32 0 32 0 32 0 32 0 32 0 32 0" fill="none" stroke="#1d3f8f" stroke-width="5" stroke-linecap="round"/></svg>`;
 
@@ -129,7 +159,7 @@ function isletmeEkrani(d, tur, baslik, resim, bos, eylem) {
   const L = d.veri.isletmeler.filter(x => x.tur === tur && x.izin_tarihi);
   return `<h2>${baslik}</h2>${tur !== 'taksi' ? `<div class="sekme"><button data-git="tekne" aria-pressed="${tur === 'tekne'}">Tekne kirala</button><button data-git="yat" aria-pressed="${tur === 'yat'}">Özel yat turu</button></div>` : ''}${L.length
     ? L.map(x => `<div class="kart sol"><h3>${kacir(x.ad)}</h3><p>${[x.kalkis_yeri ?? x.durak_konumu, x.rota, x.sure, x.kisi && `${x.kisi} kişi`, x.fiyat, x.saatler].filter(Boolean).map(kacir).join(', ')}</p><a class="btn ana" href="tel:${String(x.telefon).replace(/[^\d+]/g, '')}">${ik(resim)}<span>${eylem}<small>${kacir(x.telefon)}</small></span></a></div>`).join('')
-    : `<div class="kart">${`<img class="ik dev" src="img/${resim}.png" alt="">`}<p>${bos}</p></div><button class="btn ana" disabled>${ik(resim)}<span>${eylem}<small>Daha kayıt yok</small></span></button>`}`;
+    : `<div class="kart">${`<img class="ik dev" src="img/${resim}.svg" alt="">`}<p>${bos}</p></div><button class="btn ana" disabled>${ik(resim)}<span>${eylem}<small>Daha kayıt yok</small></span></button>`}`;
 }
 
 function yerNotu(d, y) {
@@ -145,7 +175,7 @@ const YEMEK_ARA = [['restoran Sinop', 'Restoran ara'], ['Sinop mantısı', 'Mant
 
 export const ekranlar = {
   ana(d) {
-    return `${serit(d)}${sahne(d)}${havaKarti(d)}${d.sonuc.durum === 'oneri' ? '' : kiyidaKal(d.sonuc)}
+    return `${serit(d)}${sahne(d)}${havaKarti(d)}${d.sonuc.durum === 'oneri' ? '' : kiyidaKal(d.sonuc)}${gunPlani(d)}
 ${dg('liste', 'beach_with_umbrella', 'Bugün nereye kaçalım?', '', 'ana')}
 <div class="iki">${dg('git', 'compass', 'Beni götür')}${dg('oner', 'spiral_shell', 'Başka yer öner')}</div>
 <div class="iki">${dg('etkinlik', 'admission_tickets', 'Etkinlikler')}${dg('yemek', 'fork_and_knife_with_plate', 'Nerede ne yenir')}</div>
@@ -200,7 +230,7 @@ ${yasak ? '' : dis(yolAdresi(y, d.ios), 'compass', 'Yol tarifi', 'ana')}
     const L = [...d.veri.etkinlikler].filter(e => e.tarih >= bugun).sort((a, b) => `${a.tarih}${a.saat ?? ''}`.localeCompare(`${b.tarih}${b.saat ?? ''}`));
     const kart = e => `<div class="kart sol"><h3>${kacir(e.ad)}</h3><p>${[e.tarih.split('-').reverse().join('.'), e.saat, e.yer].filter(Boolean).map(kacir).join(', ')}</p>${/^https?:\/\//.test(e.kaynak) ? `<p><a href="${kacir(e.kaynak)}" target="_blank" rel="noopener">Ayrıntı</a></p>` : ''}</div>`;
     const bolum = (b, x) => (x.length ? `<h3>${b}</h3>${x.map(kart).join('')}` : '');
-    return `<h2>Etkinlikler</h2>${L.length ? bolum('Bugün', L.filter(e => e.tarih === bugun)) + bolum('Yaklaşan', L.filter(e => e.tarih > bugun)) : '<div class="kart"><img class="ik dev" src="img/admission_tickets.png" alt=""><p>Şu an kayıtlı etkinlik yok. Konser, gösteri duyduysan bize yaz.</p></div>'}${dg('yaz', 'love_letter', 'Etkinlik bildir')}`;
+    return `<h2>Etkinlikler</h2>${L.length ? bolum('Bugün', L.filter(e => e.tarih === bugun)) + bolum('Yaklaşan', L.filter(e => e.tarih > bugun)) : '<div class="kart"><img class="ik dev" src="img/admission_tickets.svg" alt=""><p>Şu an kayıtlı etkinlik yok. Konser, gösteri duyduysan bize yaz.</p></div>'}${dg('yaz', 'love_letter', 'Etkinlik bildir')}`;
   },
   yemek(d) {
     const { lezzetler, mekanlar } = d.veri.yemek;
@@ -215,13 +245,13 @@ ${mekanlar.length ? mekanlar.map(m => `<div class="kart sol"><h3>${kacir(m.ad)}<
   yaz() {
     const i = AYAR.iletisim, metin = encodeURIComponent('Sinop deniz uygulaması için önerim: ');
     const url = i?.whatsapp ? `https://wa.me/${i.whatsapp}?text=${metin}` : i?.eposta ? `mailto:${i.eposta}?subject=${metin}` : null;
-    return `<h2>Bize yaz</h2><div class="kart"><img class="ik dev" src="img/love_letter.png" alt=""><p>Yanlış bir şey mi gördün, yeni bir koy mu biliyorsun? Anlat, birlikte düzeltelim.</p></div>${url ? dis(url, 'love_letter', 'Mesaj yaz', 'ana') : `<button class="btn ana" disabled>${ik('love_letter')}<span>Mesaj yaz<small>İletişim kanalı daha eklenmedi</small></span></button>`}`;
+    return `<h2>Bize yaz</h2><div class="kart"><img class="ik dev" src="img/love_letter.svg" alt=""><p>Yanlış bir şey mi gördün, yeni bir koy mu biliyorsun? Anlat, birlikte düzeltelim.</p></div>${url ? dis(url, 'love_letter', 'Mesaj yaz', 'ana') : `<button class="btn ana" disabled>${ik('love_letter')}<span>Mesaj yaz<small>İletişim kanalı daha eklenmedi</small></span></button>`}`;
   },
   hakkinda(d) {
     return `<h2>Hakkında</h2><div class="kart sol"><p>Sinop için ücretsiz deniz yardımcısı. Öneriler rüzgâr, dalga ve kıyı şeklinden hesaplanır; yanılabilir.</p>
 <p>Hava ve deniz: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> üzerinden ECMWF, ICON, GFS, Météo-France ve DWD modelleri; <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0). Ekranda ortalama, kararda en yüksek tahmin.</p>
 <p>Harita: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap katkıcıları</a> (ODbL), <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, OpenMapTiles; <a href="vendor/maplibre-LICENSE.txt">MapLibre lisansı</a>.</p>
-<p>Simgeler: <a href="img/LICENSE-fluentui-emoji.txt">Microsoft Fluent Emoji (MIT)</a>. Yazı tipi: <a href="fonts/OFL-Baloo2.txt">Baloo 2 (OFL)</a>.</p>
+<p>Simgeler: <a href="img/LICENSE-phosphor.txt">Phosphor Icons (MIT)</a>. Yazı tipi: <a href="fonts/OFL-Baloo2.txt">Baloo 2 (OFL)</a>.</p>
 <p>Kişisel veri toplanmaz. Konumun istersen sıralama için kullanılır ve telefonundan çıkmaz. Harita ve hava servislerine telefonundan doğrudan bağlanılır.</p>
 <p>Yasak listesi son kontrol: ${d.veri.duyurular.son_kontrol ? saat(Date.parse(d.veri.duyurular.son_kontrol)) : 'henüz yapılmadı'}.</p></div>${dg('ana', 'dolphin', 'Başa dön')}`;
   },

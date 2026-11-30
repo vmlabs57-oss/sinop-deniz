@@ -1,15 +1,15 @@
 // Durum, gezinme ve olaylar.
 import { yukle } from './veri.js';
-import { havaAl, gecerli, noktaAl } from './hava.js';
+import { havaAl, gecerli, noktaAl, dilimler } from './hava.js';
 import { degerlendir } from './oneri.js';
 import { ekranlar, isaretler } from './ekranlar.js';
 import { haritaKur } from './harita.js';
 
 const ana = document.getElementById('m'), alt = document.getElementById('n');
-const NAV = [['ana', 'dolphin', 'Başlangıç'], ['liste', 'world_map', 'Harita'], ['etkinlik', 'admission_tickets', 'Etkinlik'], ['yemek', 'fork_and_knife_with_plate', 'Ye-iç'], ['daha', 'spiral_shell', 'Daha']];
+const NAV = [['ana', 'dolphin', 'Başlangıç'], ['liste', 'world_map', 'Harita'], ['etkinlik', 'admission_tickets', 'Etkinlik'], ['yemek', 'fork_and_knife_with_plate', 'Ye-iç'], ['daha', 'daha', 'Daha']];
 const DAHA = ['tekne', 'yat', 'taksi', 'yaz', 'hakkinda'];
 const d = {
-  veri: null, hava: null, sonHava: null, bilgi: null, yasakGoster: false, ekran: 'ana', yerId: null, yon: null, bolge: 'merkez', sira: 0, onay: false, konum: null, noktalar: {},
+  veri: null, hava: null, sonHava: null, bilgi: null, plan: [], yasakGoster: false, ekran: 'ana', yerId: null, yon: null, bolge: 'merkez', sira: 0, onay: false, konum: null, noktalar: {},
   ios: /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
 };
 let harita = null;
@@ -30,7 +30,7 @@ function ciz(basa = false) {
   if (el) harita = haritaKur(el, { kiyi: d.veri.kiyi, isaretler: isaretler(d), secili: null, kutu: d.bolge, sec: id => git('koy', id) });
   ana.scrollTop = basa ? 0 : kay;
   noktaGetir(ana.querySelector('[data-nokta]')?.dataset.nokta);
-  alt.innerHTML = NAV.map(([e, i, t]) => `<button data-git="${e}" ${e === d.ekran || (e === 'daha' && DAHA.includes(d.ekran)) ? 'aria-current="page"' : ''}><img src="img/${i}.png" alt="">${t}</button>`).join('');
+  alt.innerHTML = NAV.map(([e, i, t]) => `<button data-git="${e}" ${e === d.ekran || (e === 'daha' && DAHA.includes(d.ekran)) ? 'aria-current="page"' : ''}><img src="img/${i}.svg" alt="">${t}</button>`).join('');
 }
 
 const depo = { getItem: k => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v) };
@@ -96,9 +96,10 @@ async function tazele() {
   sonYukleme = Date.now();
   for (const id in d.noktalar) if (d.noktalar[id] === null) delete d.noktalar[id]; // alınamayanları yeniden dene
   ciz();
-  const r = d.ornek ? { hava: ornekHava(), bilgi: { sicaklik: 25, nem: 62, kod: 1, gece: false, gunKod: 1, enb: 27, enk: 19 } } : await havaAl({ getir, depo, simdi: Date.now() });
+  const r = d.ornek ? { hava: ornekHava(), bilgi: { sicaklik: 25, nem: 62, kod: 1, gece: false, gunKod: 1, enb: 27, enk: 19 }, plan: dilimler(Date.now()).map((x, i) => ({ ...x, hava: { ...ornekHava(), zaman: x.t, ruzgarYon: [315, 45, 200][i], dalga: [0.3, 0.5, 1.6][i] } })) } : await havaAl({ getir, depo, simdi: Date.now() });
   d.sonHava = r.hava;
   d.bilgi = r.bilgi ?? null;
+  d.plan = r.plan ?? [];
   ciz();
 }
 

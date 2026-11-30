@@ -1,15 +1,11 @@
 // Çevrimdışı çalışma. Veri dosyaları önce ağdan; hava ve harita döşemeleri buradan geçmez.
-const SURUM = 'sinop-v3';
+const SURUM = 'sinop-v5';
 const KABUK = [
   './', 'index.html', 'app.css', 'manifest.webmanifest',
   'js/app.js', 'js/ayar.js', 'js/ekranlar.js', 'js/harita.js', 'js/hava.js', 'js/oneri.js', 'js/veri.js',
   'data/yerler.json', 'data/duyurular.json', 'data/isletmeler.json', 'data/kiyi.json', 'data/etkinlikler.json', 'data/yemek.json',
-  'img/admission_tickets.png',
-  'img/sun.png', 'img/sun_behind_cloud.png', 'img/cloud.png', 'img/fog.png', 'img/cloud_with_rain.png', 'img/cloud_with_snow.png',
-  'img/cloud_with_lightning_and_rain.png', 'img/crescent_moon.png', 'img/droplet.png', 'img/thermometer.png', 'img/water_wave.png', 'img/leaf_fluttering_in_wind.png', 'img/fork_and_knife_with_plate.png',
   'fonts/baloo.ttf', 'vendor/maplibre-gl.js', 'vendor/maplibre-gl.css',
-  'img/dolphin.png', 'img/beach_with_umbrella.png', 'img/compass.png', 'img/spiral_shell.png', 'img/motor_boat.png',
-  'img/sailboat.png', 'img/taxi.png', 'img/world_map.png', 'img/love_letter.png', 'img/ikon-180.png', 'img/ikon-192.png', 'img/ikon-512.png',
+  'img/dolphin.svg', 'img/beach_with_umbrella.svg', 'img/compass.svg', 'img/spiral_shell.svg', 'img/motor_boat.svg', 'img/sailboat.svg', 'img/taxi.svg', 'img/world_map.svg', 'img/love_letter.svg', 'img/admission_tickets.svg', 'img/fork_and_knife_with_plate.svg', 'img/sun.svg', 'img/sun_behind_cloud.svg', 'img/cloud.svg', 'img/fog.svg', 'img/cloud_with_rain.svg', 'img/cloud_with_snow.svg', 'img/cloud_with_lightning_and_rain.svg', 'img/crescent_moon.svg', 'img/droplet.svg', 'img/thermometer.svg', 'img/water_wave.svg', 'img/leaf_fluttering_in_wind.svg', 'img/wind_face.svg', 'img/dalga.svg', 'img/daha.svg', 'img/ikon-180.png', 'img/ikon-192.png', 'img/ikon-512.png',
 ];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(SURUM).then(c => c.addAll(KABUK)).then(() => self.skipWaiting())));
