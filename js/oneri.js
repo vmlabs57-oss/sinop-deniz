@@ -30,29 +30,33 @@ export function degerlendir(yerler, hava, duyurular, simdi, konum) {
   const bos = (durum, neden) => ({ durum, neden, ripUyarisi: false, liste: [] });
   if (!hava || GEREKLI.some(a => !Number.isFinite(hava[a]))) return bos('veri_yok', 'Güncel rüzgâr ve dalga bilgisi eksik.');
 
+  // Kararlar kaynakların en yüksek tahminine ve bütün yönlerine göre verilir.
+  const en = a => (Number.isFinite(hava[`${a}Max`]) ? hava[`${a}Max`] : hava[a]);
+  const yonler = a => (hava[`${a}Yonlar`]?.length ? hava[`${a}Yonlar`] : [hava[`${a}Yon`]]).map(yon16);
+  const ruzgar = en('ruzgar'), hamle = en('hamle'), olu = en('olu'), dalga = en('dalga'), enDalga = Math.max(dalga, olu);
   const dur = [
-    hava.ruzgar >= AYAR.ruzgarDur && `rüzgâr ${Math.round(hava.ruzgar)} km/sa`,
-    hava.hamle >= AYAR.hamleDur && `ani rüzgâr ${Math.round(hava.hamle)} km/sa`,
-    Math.max(hava.dalga, hava.olu) >= AYAR.dalgaDur && `dalga ${Math.max(hava.dalga, hava.olu).toFixed(1).replace('.', ',')} m`,
+    ruzgar >= AYAR.ruzgarDur && `rüzgâr ${Math.round(ruzgar)} km/sa`,
+    hamle >= AYAR.hamleDur && `ani rüzgâr ${Math.round(hamle)} km/sa`,
+    enDalga >= AYAR.dalgaDur && `dalga ${enDalga.toFixed(1).replace('.', ',')} m`,
   ].filter(Boolean);
   if (dur.length) return bos('kiyida_kal', dur.join(', '));
 
-  const ry = yon16(hava.ruzgarYon), oy = yon16(hava.oluYon);
-  const kuzeyden = ['KB', 'KKB', 'K', 'KKD', 'KD'].includes(yon16(hava.dalgaYon));
-  const rip = hava.dalga >= AYAR.ripDalga && kuzeyden;
+  const ry = yonler('ruzgar'), oy = yonler('olu');
+  const kuzeyden = yonler('dalga').some(y => ['KB', 'KKB', 'K', 'KKD', 'KD'].includes(y));
+  const rip = dalga >= AYAR.ripDalga && kuzeyden;
   const yasakli = new Set(duyurular.filter(d => duyuruAktif(d, simdi)).flatMap(d => d.kapsam));
   const liste = [];
   for (const yer of yerler) {
     if (!yayinda(yer) || yasakli.has(yer.id)) continue;
     let seviye = 0;
     const notlar = [];
-    if (hava.ruzgar >= AYAR.ruzgarHafif) {
-      const a = aciklik(yer, ry, yer.ruzgar_elle);
+    if (ruzgar >= AYAR.ruzgarHafif) {
+      const a = Math.max(...ry.map(y => aciklik(yer, y, yer.ruzgar_elle)));
       if (a === 2) continue;
       seviye = a;
     }
-    if (hava.olu >= AYAR.oluSinir) {
-      const a = aciklik(yer, oy, yer.dalga_elle);
+    if (olu >= AYAR.oluSinir) {
+      const a = Math.max(...oy.map(y => aciklik(yer, y, yer.dalga_elle)));
       if (a === 2) continue;
       if (a === 1) { seviye = 1; notlar.push('Ölü dalga bir miktar girebilir.'); }
     }

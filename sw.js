@@ -1,9 +1,10 @@
 // Çevrimdışı çalışma. Veri dosyaları önce ağdan; hava ve harita döşemeleri buradan geçmez.
-const SURUM = 'sinop-v1';
+const SURUM = 'sinop-v2';
 const KABUK = [
   './', 'index.html', 'app.css', 'manifest.webmanifest',
   'js/app.js', 'js/ayar.js', 'js/ekranlar.js', 'js/harita.js', 'js/hava.js', 'js/oneri.js', 'js/veri.js',
-  'data/yerler.json', 'data/duyurular.json', 'data/isletmeler.json', 'data/kiyi.json',
+  'data/yerler.json', 'data/duyurular.json', 'data/isletmeler.json', 'data/kiyi.json', 'data/etkinlikler.json', 'data/yemek.json',
+  'img/admission_tickets.png', 'img/fork_and_knife_with_plate.png',
   'fonts/baloo.ttf', 'vendor/maplibre-gl.js', 'vendor/maplibre-gl.css',
   'img/dolphin.png', 'img/beach_with_umbrella.png', 'img/compass.png', 'img/spiral_shell.png', 'img/motor_boat.png',
   'img/sailboat.png', 'img/taxi.png', 'img/world_map.png', 'img/love_letter.png', 'img/ikon-180.png', 'img/ikon-192.png', 'img/ikon-512.png',

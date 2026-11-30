@@ -1027,6 +1027,2019 @@
     }
    ],
    "dogrulama_tarihi": ""
+  },
+  {
+   "id": "gullusu-plaji",
+   "ad": "Güllüsü Plajı",
+   "ilce": "Türkeli",
+   "enlem": 41.94451,
+   "boylam": 34.27939,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "",
+   "zemin": "Çakıllı deniz tabanı; kıyı 4-5 m x 250-300 m (tarihsiz rehber)",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "",
+   "issiz_not": "",
+   "tesis": "WC, yeme-içme; soyunma kabini ve kule yok (tarihsiz)",
+   "cankurtaran": "Yok (2026)",
+   "uyari": "2026: güvensiz ilan edildi",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 30.0,
+    "D": 4.3,
+    "DGD": 2.1,
+    "GD": 1.0,
+    "GGD": 0.6,
+    "G": 0.5,
+    "GGB": 0.4,
+    "GB": 0.1,
+    "BGB": 0.3,
+    "B": 1.7,
+    "BKB": 30.0,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.360rehber.com/turkeli-gezilecek-yerler/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.mersinhaber.com/haber-turkelide-guvenli-yuzme-alanlari-aciklandi-snop/680634",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "turkeli-plaji",
+   "ad": "Türkeli Plajı",
+   "ilce": "Türkeli",
+   "enlem": 41.9467,
+   "boylam": 34.3384,
+   "durum": "dogrulanmamis",
+   "aday": false,
+   "kuzey": true,
+   "not_": "",
+   "zemin": "İnce kum",
+   "deniz_ici": "Sığ; çocuk ve yüzme bilmeyene uygun diye tanıtılıyor (ölçüm yok)",
+   "derinlesme": "",
+   "ulasim": "Sinop'a yaklaşık 95 km",
+   "issiz_not": "",
+   "tesis": "Çelişkili: duş, WC, kabin, büfe (2025) / plajda tesis yok (2024)",
+   "cankurtaran": "",
+   "uyari": "2026 resmî listesinde yalnız Kirazlıbahçe var",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 30.0,
+    "D": 3.8,
+    "DGD": 0.8,
+    "GD": 0.2,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.2,
+    "GB": 0.3,
+    "BGB": 3.5,
+    "B": 8.6,
+    "BKB": 30.0,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.kampyerleri.org/sinopta-denize-girilecek-18-plaj-sinop-plajlari-2024-listesi/",
+     "tarih": "2025-09-03"
+    },
+    {
+     "url": "https://blog.obilet.com/sinop-plajlari/",
+     "tarih": "2025-09-03"
+    },
+    {
+     "url": "https://www.enuygun.com/bilgi/sinop-plajlari/",
+     "tarih": "2025-09-03"
+    },
+    {
+     "url": "https://gidelimmi.com/karadenizin-en-guzel-koylari-sinop-ve-ayancik",
+     "tarih": "2025-09-03"
+    },
+    {
+     "url": "https://www.mersinhaber.com/haber-turkelide-guvenli-yuzme-alanlari-aciklandi-snop/680634",
+     "tarih": "2025-09-03"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "guzelkent-halk-plaji",
+   "ad": "Güzelkent Halk Plajı",
+   "ilce": "Türkeli",
+   "enlem": 41.95227,
+   "boylam": 34.3933,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "",
+   "zemin": "Kum / ince kum; 8-9 m x 250-300 m",
+   "deniz_ici": "Derin değil, dalgalı olabiliyor (2024)",
+   "derinlesme": "",
+   "ulasim": "İlçe merkezine yaklaşık 5 km",
+   "issiz_not": "",
+   "tesis": "Kabin, WC, duş, kafe; küçük otopark ücreti (rehberler)",
+   "cankurtaran": "Çelişkili: rehber kule yazıyor; 2026 cankurtaran yok",
+   "uyari": "2026: güvensiz ilan edildi",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 0.4,
+    "D": 0.2,
+    "DGD": 0.2,
+    "GD": 0.1,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.1,
+    "GB": 0.2,
+    "BGB": 0.3,
+    "B": 0.6,
+    "BKB": 30.0,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.360rehber.com/turkeli-gezilecek-yerler/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.kampyerleri.org/sinopta-denize-girilecek-18-plaj-sinop-plajlari-2024-listesi/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.mersinhaber.com/haber-turkelide-guvenli-yuzme-alanlari-aciklandi-snop/680634",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "kugu-yalisi-koyu-plaji",
+   "ad": "Kuğu Yalısı Koyu / Plajı",
+   "ilce": "Ayancık",
+   "enlem": 41.94894,
+   "boylam": 34.54738,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "",
+   "zemin": "Çakıl; 15-20 m x 100-150 m",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "",
+   "issiz_not": "",
+   "tesis": "Otopark, tatil köyü ve restoran; WC yazılmamış",
+   "cankurtaran": "Yok (2024)",
+   "uyari": "24.06.2024: yüzmeye izin yok; 2019'da akıntıda 1 ölüm",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 30.0,
+    "D": 3.2,
+    "DGD": 0.4,
+    "GD": 0.2,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.2,
+    "GB": 0.3,
+    "BGB": 0.4,
+    "B": 0.5,
+    "BKB": 4.1,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.360rehber.com/ayancik-gezilecek-yerler/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://ayancik.meb.gov.tr/www/turizm/icerik/47",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.ayancikgazetesi.com/ayancik-plajlarinda-yogunluk-yasaniyor/74768",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.hurriyet.com.tr/gundem/denizde-kabus-5-kisi-akintiya-kapildi-41284712",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "camurca-plaji-belediye-ve-kizilay",
+   "ad": "Çamurca Plajı (Belediye ve Kızılay)",
+   "ilce": "Ayancık",
+   "enlem": 41.94653,
+   "boylam": 34.56003,
+   "durum": "dogrulanmamis",
+   "aday": false,
+   "kuzey": true,
+   "not_": "",
+   "zemin": "Kaynaklar çelişiyor: çakıl / taş+çakıl / kum / iri çakıl",
+   "deniz_ici": "Kaynaklar çelişiyor: 50 m açıkta bel hizası / derin, soğuk akıntılı; rip riski",
+   "derinlesme": "",
+   "ulasim": "Sinop merkeze özel araçla 61-65 km; Ayancık'a yaklaşık 2 km",
+   "issiz_not": "",
+   "tesis": "Duş, WC, kabin, büfe, şezlong, kamp; su kesintisi ve kötü WC şikâyeti (2025)",
+   "cankurtaran": "2 (2024); 2025'te hizmet başladı",
+   "uyari": "11.06.2025 çocuk boğulması; 29.07.2026 rüzgâr uyarısı",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 0.1,
+    "D": 0.2,
+    "DGD": 0.2,
+    "GD": 0.1,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.1,
+    "GB": 0.2,
+    "BGB": 0.2,
+    "B": 0.3,
+    "BKB": 4.9,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.360rehber.com/ayancik-gezilecek-yerler/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://hadidenize.com/ayancik-sinop-camurca-plaji/homepage",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.kampyerleri.org/sinopta-denize-girilecek-18-plaj-sinop-plajlari-2024-listesi/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://blog.obilet.com/sinop-plajlari/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.ayancikgazetesi.com/ayancik-plajlarinda-yogunluk-yasaniyor/74768",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.ayancikgazetesi.com/ayancik-sahillerinde-cankurtaran-hizmeti-basladi/80955",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.mersinhaber.com/haber-sinop-ayancikta-olumsuz-hava-sartlari-nedeniyle-denize-girmek-yasaklandi/723705",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.ayancikgazetesi.com/ayancikta-denize-giren-8-yasindaki-cocuk-hayatini-kaybetti/79282",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "ayancik-koyu-plaji",
+   "ad": "Ayancık Köyü Plajı",
+   "ilce": "Ayancık",
+   "enlem": 41.94675,
+   "boylam": 34.60132,
+   "durum": "dogrulanmamis",
+   "aday": false,
+   "kuzey": true,
+   "not_": "",
+   "zemin": "Kum (zayıf kaynak)",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "1 (2024); 2025'te hizmet; liman yanında boşluk bildirildi (özet)",
+   "uyari": "05.07.2026 ölümlü boğulma (akıntı, özet); 29.07.2026 uyarı",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 28.7,
+    "D": 11.1,
+    "DGD": 1.5,
+    "GD": 0.5,
+    "GGD": 0.3,
+    "G": 0.2,
+    "GGB": 0.1,
+    "GB": 0.1,
+    "BGB": 0.2,
+    "B": 0.4,
+    "BKB": 30.0,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.ayancikgazetesi.com/ayancik-plajlarinda-yogunluk-yasaniyor/74768",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.ayancikgazetesi.com/ayancik-sahillerinde-cankurtaran-hizmeti-basladi/80955",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.mersinhaber.com/haber-sinop-ayancikta-olumsuz-hava-sartlari-nedeniyle-denize-girmek-yasaklandi/723705",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://ankahaber.net/haber/ayancik-ta-denizde-bogulan-18-yasindaki-gencin-cansiz-bedenine-ulasildi-be6975de",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "alikoy-plaji",
+   "ad": "Aliköy Plajı",
+   "ilce": "Ayancık",
+   "enlem": 41.94129,
+   "boylam": 34.65767,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "",
+   "zemin": "Kum; 8-10 m x 90-100 m",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "",
+   "issiz_not": "",
+   "tesis": "Kabin, WC, duş, yemek, otopark (tek kaynak, doğrulanmadı)",
+   "cankurtaran": "Yok (2024)",
+   "uyari": "24.06.2024: yüzmeye izin yok",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 22.0,
+    "D": 1.6,
+    "DGD": 0.5,
+    "GD": 0.3,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.1,
+    "GB": 0.2,
+    "BGB": 0.4,
+    "B": 3.5,
+    "BKB": 30.0,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.360rehber.com/ayancik-gezilecek-yerler/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.ayancikgazetesi.com/ayancik-plajlarinda-yogunluk-yasaniyor/74768",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "oluza-koyu",
+   "ad": "Oluza Koyu",
+   "ilce": "Ayancık",
+   "enlem": 41.94419,
+   "boylam": 34.69732,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "D010 yaklaşık 60 m",
+   "issiz_not": "",
+   "tesis": "Çadır, karavan, bungalov; su/elektrik sınırlı olabilir (topluluk verisi)",
+   "cankurtaran": "",
+   "uyari": "Kamp sayfası bu kıyıda yüzmenin yasak olduğunu yazıyor (tarihsiz)",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 15.6,
+    "D": 2.2,
+    "DGD": 0.3,
+    "GD": 0.2,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.1,
+    "GB": 0.2,
+    "BGB": 0.2,
+    "B": 0.3,
+    "BKB": 0.5,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://ayancik.meb.gov.tr/www/turizm/icerik/47",
+     "tarih": ""
+    },
+    {
+     "url": "https://www.kolaykal.com/en/yer/karadeniz-sahili-kamp-alani-yapim-asamasinda",
+     "tarih": ""
+    },
+    {
+     "url": "https://www.openstreetmap.org/node/12965855015",
+     "tarih": ""
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "gebelit-koyu",
+   "ad": "Gebelit Koyu",
+   "ilce": "Ayancık",
+   "enlem": 41.95199,
+   "boylam": 34.77269,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "",
+   "zemin": "Çakıl",
+   "deniz_ici": "Akıntı ve kum setleri açığa sürükleyebilir (özet)",
+   "derinlesme": "",
+   "ulasim": "D010 yaklaşık 300 m; mesafe çelişkili (kaynak 30 km, harita kuş uçuşu ~15 km)",
+   "issiz_not": "",
+   "tesis": "Kamp/otopark: yalnız çöp kutusu, yakında kafe; restoran haritalı",
+   "cankurtaran": "Yok (2024)",
+   "uyari": "24.06.2024: yüzmeye izin yok; ani sert rüzgâr",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 20.9,
+    "DKD": 6.6,
+    "D": 1.6,
+    "DGD": 0.8,
+    "GD": 0.2,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.2,
+    "GB": 0.2,
+    "BGB": 0.3,
+    "B": 19.9,
+    "BKB": 30.0,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://blog.obilet.com/sinop-plajlari/",
+     "tarih": "2026"
+    },
+    {
+     "url": "https://gidelimmi.com/karadenizin-en-guzel-koylari-sinop-ve-ayancik",
+     "tarih": "2026"
+    },
+    {
+     "url": "https://www.ayancikgazetesi.com/ayancik-plajlarinda-yogunluk-yasaniyor/74768",
+     "tarih": "2026"
+    },
+    {
+     "url": "https://www.kolaykal.com/en/yer/karadeniz-sahili-sakin-otopark-ve-kamp-noktasi-ayancik",
+     "tarih": "2026"
+    },
+    {
+     "url": "https://www.openstreetmap.org/node/12965812856",
+     "tarih": "2026"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "govesler-kumsali-carta-burnu-guneyi",
+   "ad": "Gövesler kumsalı (Carta Burnu güneyi)",
+   "ilce": "Merkez",
+   "enlem": 42.04397,
+   "boylam": 34.9242,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Harita hesabı: çakıl yol 12 m, toprak yol 99 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı, dibi, derinliği bilinmiyor",
+   "f": {
+    "K": 30.0,
+    "KKD": 0.1,
+    "KD": 0.1,
+    "DKD": 0.1,
+    "D": 0.1,
+    "DGD": 0.1,
+    "GD": 0.1,
+    "GGD": 0.1,
+    "G": 0.3,
+    "GGB": 0.5,
+    "GB": 13.9,
+    "BGB": 28.6,
+    "B": 30.0,
+    "BKB": 30.0,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/757092451",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "saraycik-uzun-kumsali",
+   "ad": "Saraycık uzun kumsalı",
+   "ilce": "Merkez",
+   "enlem": 42.05465,
+   "boylam": 34.93322,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "Kum",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Harita hesabı: toprak yol bitişik, çakıl yol 79 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı, dibi, derinliği bilinmiyor; kıyı poligonu çevresi ~2,7 km",
+   "f": {
+    "K": 30.0,
+    "KKD": 4.1,
+    "KD": 0.9,
+    "DKD": 0.2,
+    "D": 0.1,
+    "DGD": 0.1,
+    "GD": 0.1,
+    "GGD": 0.1,
+    "G": 0.2,
+    "GGB": 0.5,
+    "GB": 15.4,
+    "BGB": 29.9,
+    "B": 30.0,
+    "BKB": 30.0,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/115751759",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "bayram-burnu-guneyi-kumsali",
+   "ad": "Bayram Burnu güneyi kumsalı",
+   "ilce": "Merkez",
+   "enlem": 42.06371,
+   "boylam": 34.94068,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "Kum",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Harita hesabı: çakıl yol 5 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı, dibi, derinliği bilinmiyor; kıyı poligonu çevresi ~440 m",
+   "f": {
+    "K": 30.0,
+    "KKD": 1.8,
+    "KD": 0.8,
+    "DKD": 0.4,
+    "D": 0.1,
+    "DGD": 0.1,
+    "GD": 0.1,
+    "GGD": 0.2,
+    "G": 0.5,
+    "GGB": 1.5,
+    "GB": 17.3,
+    "BGB": 30.0,
+    "B": 30.0,
+    "BKB": 30.0,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/115133482",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "inceburun-guneybati-kumsali-1-kurtkuyusu",
+   "ad": "İnceburun güneybatı kumsalı 1 (Kurtkuyusu)",
+   "ilce": "Merkez",
+   "enlem": 42.07561,
+   "boylam": 34.94966,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": false,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Harita hesabı: toprak yol 0 m, yol 47 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı, dibi, derinliği bilinmiyor",
+   "f": {
+    "K": 0.1,
+    "KKD": 0.1,
+    "KD": 0.1,
+    "DKD": 0.1,
+    "D": 0.2,
+    "DGD": 0.2,
+    "GD": 0.2,
+    "GGD": 0.3,
+    "G": 0.4,
+    "GGB": 1.2,
+    "GB": 19.6,
+    "BGB": 30.0,
+    "B": 30.0,
+    "BKB": 30.0,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/888335588",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "inceburun-guneybati-kumsali-2-kurtkuyusu",
+   "ad": "İnceburun güneybatı kumsalı 2 (Kurtkuyusu)",
+   "ilce": "Merkez",
+   "enlem": 42.07347,
+   "boylam": 34.94878,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": false,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Harita hesabı: toprak yol 29 m, yol 196 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı, dibi, derinliği bilinmiyor",
+   "f": {
+    "K": 0.1,
+    "KKD": 0.1,
+    "KD": 0.1,
+    "DKD": 0.1,
+    "D": 0.2,
+    "DGD": 0.2,
+    "GD": 0.2,
+    "GGD": 0.3,
+    "G": 0.4,
+    "GGB": 1.2,
+    "GB": 19.6,
+    "BGB": 30.0,
+    "B": 30.0,
+    "BKB": 30.0,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/892013023",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "hamsilos-akliman-arasi-kumsal",
+   "ad": "Hamsilos-Akliman arası kumsal",
+   "ilce": "Merkez",
+   "enlem": 42.05479,
+   "boylam": 35.04421,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": false,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Harita hesabı: asfalt yol 6 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı, dibi, derinliği bilinmiyor; kıyı poligonu çevresi ~390 m",
+   "f": {
+    "K": 0.2,
+    "KKD": 0.2,
+    "KD": 0.4,
+    "DKD": 0.4,
+    "D": 30.0,
+    "DGD": 8.1,
+    "GD": 0.2,
+    "GGD": 0.2,
+    "G": 0.2,
+    "GGB": 0.2,
+    "GB": 0.2,
+    "BGB": 0.1,
+    "B": 0.1,
+    "BKB": 0.1,
+    "KB": 0.1,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/886889236",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "demirkollar-akliman-kiyisi",
+   "ad": "Demirkollar (Akliman) kıyısı",
+   "ilce": "Merkez",
+   "enlem": 42.04521,
+   "boylam": 35.04368,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": false,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Demirkollar Yolu 10 m, otopark 121 m",
+   "issiz_not": "",
+   "tesis": "Gölgeli kamp, soğuk duş",
+   "cankurtaran": "",
+   "uyari": "",
+   "f": {
+    "K": 0.8,
+    "KKD": 0.1,
+    "KD": 30.0,
+    "DKD": 30.0,
+    "D": 30.0,
+    "DGD": 6.7,
+    "GD": 2.8,
+    "GGD": 1.4,
+    "G": 0.9,
+    "GGB": 0.6,
+    "GB": 0.5,
+    "BGB": 0.4,
+    "B": 0.1,
+    "BKB": 0.1,
+    "KB": 0.1,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.rotasenin.com/sinop-kamp-alanlari",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.openstreetmap.org/way/207843177",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "motel-cd-kiyisi",
+   "ad": "Motel CD kıyısı",
+   "ilce": "Merkez",
+   "enlem": 42.03156,
+   "boylam": 35.06265,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "Kayıtlı değil",
+   "uyari": "",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 30.0,
+    "D": 7.2,
+    "DGD": 1.8,
+    "GD": 0.3,
+    "GGD": 0.2,
+    "G": 0.1,
+    "GGB": 0.1,
+    "GB": 0.1,
+    "BGB": 0.2,
+    "B": 0.3,
+    "BKB": 1.3,
+    "KB": 2.5,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "bostancili-uzun-sahili",
+   "ad": "Bostancılı uzun sahili",
+   "ilce": "Merkez",
+   "enlem": 42.02636,
+   "boylam": 35.08464,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "",
+   "zemin": "Kumsal (~9,4 km çevre)",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Yol 0 m, patika 6 m, durak 626 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "12.07.2025 yasağa rağmen yüzülmüş; kuzey yasakları",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 30.0,
+    "D": 4.1,
+    "DGD": 0.6,
+    "GD": 0.2,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.1,
+    "GB": 0.1,
+    "BGB": 0.2,
+    "B": 0.6,
+    "BKB": 3.8,
+    "KB": 4.9,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/205728151",
+     "tarih": "2025-07-12"
+    },
+    {
+     "url": "https://www.sinopflashaber.com/yasak-varmis-kime-ne/216724",
+     "tarih": "2025-07-12"
+    },
+    {
+     "url": "https://www.sinop.gov.tr/sinop-ili-merkez-ilce-yuzme-alanlari-hakkinda-2026",
+     "tarih": "2025-07-12"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "stad-alti-plaji",
+   "ad": "Stad Altı Plajı",
+   "ilce": "Merkez",
+   "enlem": 42.02306,
+   "boylam": 35.11586,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "Kum",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Yol 3 m, durak 344 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 30.0,
+    "D": 1.4,
+    "DGD": 0.3,
+    "GD": 0.2,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.1,
+    "GB": 0.2,
+    "BGB": 0.3,
+    "B": 1.7,
+    "BKB": 6.2,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.openstreetmap.org/way/115143221",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "mavi-beach-kaleyazisi",
+   "ad": "Mavi Beach (Kaleyazısı)",
+   "ilce": "Merkez",
+   "enlem": 42.02364,
+   "boylam": 35.14069,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": false,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Yakın OSM kumsalı: otopark 183 m, durak 174 m",
+   "issiz_not": "",
+   "tesis": "Ücretsiz; şezlong 300 TL, duş, büfe (2024)",
+   "cankurtaran": "",
+   "uyari": "",
+   "f": {
+    "K": 0.2,
+    "KKD": 0.3,
+    "KD": 0.4,
+    "DKD": 0.7,
+    "D": 1.5,
+    "DGD": 30.0,
+    "GD": 30.0,
+    "GGD": 30.0,
+    "G": 19.1,
+    "GGB": 10.1,
+    "GB": 0.5,
+    "BGB": 0.2,
+    "B": 0.2,
+    "BKB": 0.1,
+    "KB": 0.1,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.enuygun.com/bilgi/sinop-plajlari/",
+     "tarih": "2024"
+    },
+    {
+     "url": "https://www.openstreetmap.org/way/604247158",
+     "tarih": "2024"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "kale-alti-kumsali-nilufer-sk",
+   "ad": "Kale altı kumsalı (Nilüfer Sk.)",
+   "ilce": "Merkez",
+   "enlem": 42.02142,
+   "boylam": 35.13792,
+   "durum": "dogrulanmamis",
+   "aday": false,
+   "kuzey": false,
+   "not_": "",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Harita hesabı: sokak 14 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı, dibi, derinliği bilinmiyor",
+   "f": {
+    "K": 0.2,
+    "KKD": 0.3,
+    "KD": 0.4,
+    "DKD": 0.7,
+    "D": 1.5,
+    "DGD": 30.0,
+    "GD": 30.0,
+    "GGD": 30.0,
+    "G": 19.1,
+    "GGB": 10.1,
+    "GB": 0.5,
+    "BGB": 0.2,
+    "B": 0.2,
+    "BKB": 0.1,
+    "KB": 0.1,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/888343144",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "kuzey-kale-kiyisi-kumsali-1",
+   "ad": "Kuzey kale kıyısı kumsalı 1",
+   "ilce": "Merkez",
+   "enlem": 42.02642,
+   "boylam": 35.14216,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": false,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Harita hesabı: otopark 30 m, durak 110 m, WC 191 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı, dibi, derinliği bilinmiyor; kıyı poligonu çevresi ~800 m",
+   "f": {
+    "K": 0.1,
+    "KKD": 0.3,
+    "KD": 0.7,
+    "DKD": 4.0,
+    "D": 4.7,
+    "DGD": 2.6,
+    "GD": 0.3,
+    "GGD": 0.3,
+    "G": 0.3,
+    "GGB": 0.3,
+    "GB": 0.4,
+    "BGB": 30.0,
+    "B": 0.5,
+    "BKB": 0.1,
+    "KB": 0.1,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/888481532",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "kuzey-kale-kiyisi-kumsali-2",
+   "ad": "Kuzey kale kıyısı kumsalı 2",
+   "ilce": "Merkez",
+   "enlem": 42.02703,
+   "boylam": 35.14496,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": false,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Harita hesabı: otopark 44 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı, dibi, derinliği bilinmiyor",
+   "f": {
+    "K": 0.1,
+    "KKD": 0.3,
+    "KD": 0.7,
+    "DKD": 4.0,
+    "D": 4.7,
+    "DGD": 2.6,
+    "GD": 0.3,
+    "GGD": 0.3,
+    "G": 0.3,
+    "GGB": 0.3,
+    "GB": 0.4,
+    "BGB": 30.0,
+    "B": 0.5,
+    "BKB": 0.1,
+    "KB": 0.1,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/888481534",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "kuzey-kale-kiyisi-kucuk-kumsal",
+   "ad": "Kuzey kale kıyısı küçük kumsal",
+   "ilce": "Merkez",
+   "enlem": 42.02872,
+   "boylam": 35.14659,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı, dibi, derinliği bilinmiyor; kıyı poligonu çevresi ~66 m",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 1.2,
+    "D": 0.3,
+    "DGD": 0.1,
+    "GD": 0.1,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.1,
+    "GB": 0.6,
+    "BGB": 2.0,
+    "B": 6.7,
+    "BKB": 8.6,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/114978640",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "boztepe-kuzey-kumsali-a",
+   "ad": "Boztepe kuzey kumsalı a",
+   "ilce": "Merkez",
+   "enlem": 42.03059,
+   "boylam": 35.15235,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Harita hesabı: sokak 11 m, patika 10 m, otopark 14 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı, dibi, derinliği bilinmiyor; kıyı poligonu çevresi ~1 km",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 1.2,
+    "D": 0.3,
+    "DGD": 0.1,
+    "GD": 0.1,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.1,
+    "GB": 0.6,
+    "BGB": 2.0,
+    "B": 6.7,
+    "BKB": 8.6,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/889492489",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "boztepe-kuzey-kumsali-b",
+   "ad": "Boztepe kuzey kumsalı b",
+   "ilce": "Merkez",
+   "enlem": 42.03149,
+   "boylam": 35.15548,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Harita hesabı: servis yolu 92 m, toprak 41 m, patika 118 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı, dibi, derinliği bilinmiyor; kıyı poligonu çevresi ~370 m",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 0.4,
+    "D": 0.3,
+    "DGD": 0.2,
+    "GD": 0.1,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.3,
+    "GB": 0.4,
+    "BGB": 3.0,
+    "B": 8.1,
+    "BKB": 10.1,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/889499372",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "boztepe-kuzey-kumsali-c",
+   "ad": "Boztepe kuzey kumsalı c",
+   "ilce": "Merkez",
+   "enlem": 42.03265,
+   "boylam": 35.1565,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Harita hesabı: toprak 36 m, patika 252 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı, dibi, derinliği bilinmiyor; kıyı poligonu çevresi ~140 m",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 0.4,
+    "D": 0.3,
+    "DGD": 0.2,
+    "GD": 0.1,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.3,
+    "GB": 0.4,
+    "BGB": 3.0,
+    "B": 8.1,
+    "BKB": 10.1,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/889499371",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "boztepe-kuzey-kumsali-d",
+   "ad": "Boztepe kuzey kumsalı d",
+   "ilce": "Merkez",
+   "enlem": 42.03252,
+   "boylam": 35.15749,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Harita hesabı: toprak 67 m, Ada Yolu 79 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı, dibi, derinliği bilinmiyor; kıyı poligonu çevresi ~180 m",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 0.4,
+    "D": 0.3,
+    "DGD": 0.2,
+    "GD": 0.1,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.3,
+    "GB": 0.4,
+    "BGB": 3.0,
+    "B": 8.1,
+    "BKB": 10.1,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/889499370",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "boztepe-kuzey-kumsali-e",
+   "ad": "Boztepe kuzey kumsalı e",
+   "ilce": "Merkez",
+   "enlem": 42.03286,
+   "boylam": 35.15853,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Harita hesabı: Ada Yolu 78 m, patika 135 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı, dibi, derinliği bilinmiyor; kıyı poligonu çevresi ~325 m",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 0.4,
+    "D": 0.3,
+    "DGD": 0.2,
+    "GD": 0.1,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.3,
+    "GB": 0.4,
+    "BGB": 3.0,
+    "B": 8.1,
+    "BKB": 10.1,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/890583546",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "boztepe-kuzey-kumsali-f",
+   "ad": "Boztepe kuzey kumsalı f",
+   "ilce": "Merkez",
+   "enlem": 42.03466,
+   "boylam": 35.16057,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Harita hesabı: toprak 114 m, patika 182 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı, dibi, derinliği bilinmiyor; kıyı poligonu çevresi ~150 m",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 0.4,
+    "D": 0.3,
+    "DGD": 0.2,
+    "GD": 0.1,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.3,
+    "GB": 0.4,
+    "BGB": 3.0,
+    "B": 8.1,
+    "BKB": 10.1,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/890572533",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "asiklar-caddesi-kumsali",
+   "ad": "Aşıklar Caddesi kumsalı",
+   "ilce": "Merkez",
+   "enlem": 42.02163,
+   "boylam": 35.15593,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": false,
+   "not_": "",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Harita hesabı: yaya cadde 6 m",
+   "issiz_not": "",
+   "tesis": "Restoran 38 m, kafe 115 m",
+   "cankurtaran": "",
+   "uyari": "Valilik 2026 özetinde 'Aşıklar Sahili' yasaklı: aynı yer mi doğrula; kıyı poligonu çevresi ~175 m",
+   "f": {
+    "K": 0.1,
+    "KKD": 0.1,
+    "KD": 0.1,
+    "DKD": 0.2,
+    "D": 0.2,
+    "DGD": 30.0,
+    "GD": 30.0,
+    "GGD": 30.0,
+    "G": 20.1,
+    "GGB": 13.3,
+    "GB": 6.0,
+    "BGB": 3.7,
+    "B": 1.8,
+    "BKB": 0.5,
+    "KB": 0.3,
+    "KKB": 0.2
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/890041599",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.sinop.gov.tr/sinop-ili-merkez-ilce-yuzme-alanlari-hakkinda-2026",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "orman-kampi-plaji",
+   "ad": "Orman Kampı Plajı",
+   "ilce": "Merkez",
+   "enlem": 42.0177,
+   "boylam": 35.1345,
+   "durum": "dogrulanmamis",
+   "aday": false,
+   "kuzey": false,
+   "not_": "",
+   "zemin": "",
+   "deniz_ici": "Dalgasız (rehber)",
+   "derinlesme": "",
+   "ulasim": "Yol 18 m, durak 714 m",
+   "issiz_not": "",
+   "tesis": "Piknik, bungalov, restoran, otopark; giriş ücretli",
+   "cankurtaran": "",
+   "uyari": "",
+   "f": {
+    "K": 0.1,
+    "KKD": 0.1,
+    "KD": 0.1,
+    "DKD": 0.1,
+    "D": 3.8,
+    "DGD": 30.0,
+    "GD": 30.0,
+    "GGD": 30.0,
+    "G": 17.8,
+    "GGB": 8.2,
+    "GB": 2.2,
+    "BGB": 1.0,
+    "B": 0.3,
+    "BKB": 0.3,
+    "KB": 0.2,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.kampyerleri.org/sinopta-denize-girilecek-18-plaj-sinop-plajlari-2024-listesi/",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.rotasenin.com/sinop-kamp-alanlari",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.openstreetmap.org/way/114844459",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "ic-liman-kumsali-ordu-cad",
+   "ad": "İç liman kumsalı (Ordu Cad.)",
+   "ilce": "Merkez",
+   "enlem": 42.01655,
+   "boylam": 35.12818,
+   "durum": "dogrulanmamis",
+   "aday": false,
+   "kuzey": false,
+   "not_": "",
+   "zemin": "Kum",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Harita hesabı: Ordu Cad. 34 m, otopark 158 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Mavi Ay kıyısı olabilir (çıkarım); kıyı poligonu çevresi ~590 m",
+   "f": {
+    "K": 0.1,
+    "KKD": 0.1,
+    "KD": 0.1,
+    "DKD": 0.1,
+    "D": 3.8,
+    "DGD": 30.0,
+    "GD": 30.0,
+    "GGD": 30.0,
+    "G": 17.8,
+    "GGB": 8.2,
+    "GB": 2.2,
+    "BGB": 1.0,
+    "B": 0.3,
+    "BKB": 0.3,
+    "KB": 0.2,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/115087867",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "ic-liman-kumsali-2",
+   "ad": "İç liman kumsalı 2",
+   "ilce": "Merkez",
+   "enlem": 42.0176,
+   "boylam": 35.1347,
+   "durum": "dogrulanmamis",
+   "aday": false,
+   "kuzey": false,
+   "not_": "",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Orman Kampı noktasının yanında (çıkarım); kıyı poligonu çevresi ~490 m",
+   "f": {
+    "K": 0.1,
+    "KKD": 0.1,
+    "KD": 0.1,
+    "DKD": 0.1,
+    "D": 3.8,
+    "DGD": 30.0,
+    "GD": 30.0,
+    "GGD": 30.0,
+    "G": 17.8,
+    "GGB": 8.2,
+    "GB": 2.2,
+    "BGB": 1.0,
+    "B": 0.3,
+    "BKB": 0.3,
+    "KB": 0.2,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/888343145",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "ic-liman-kumsali-3",
+   "ad": "İç liman kumsalı 3",
+   "ilce": "Merkez",
+   "enlem": 42.01732,
+   "boylam": 35.13053,
+   "durum": "dogrulanmamis",
+   "aday": false,
+   "kuzey": false,
+   "not_": "",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı, dibi, derinliği bilinmiyor",
+   "f": {
+    "K": 0.1,
+    "KKD": 0.1,
+    "KD": 0.1,
+    "DKD": 0.1,
+    "D": 3.8,
+    "DGD": 30.0,
+    "GD": 30.0,
+    "GGD": 30.0,
+    "G": 17.8,
+    "GGB": 8.2,
+    "GB": 2.2,
+    "BGB": 1.0,
+    "B": 0.3,
+    "BKB": 0.3,
+    "KB": 0.2,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/888346832",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "ic-liman-kumsali-4",
+   "ad": "İç liman kumsalı 4",
+   "ilce": "Merkez",
+   "enlem": 42.01715,
+   "boylam": 35.1316,
+   "durum": "dogrulanmamis",
+   "aday": false,
+   "kuzey": false,
+   "not_": "",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı, dibi, derinliği bilinmiyor",
+   "f": {
+    "K": 0.1,
+    "KKD": 0.1,
+    "KD": 0.1,
+    "DKD": 0.1,
+    "D": 3.8,
+    "DGD": 30.0,
+    "GD": 30.0,
+    "GGD": 30.0,
+    "G": 17.8,
+    "GGB": 8.2,
+    "GB": 2.2,
+    "BGB": 1.0,
+    "B": 0.3,
+    "BKB": 0.3,
+    "KB": 0.2,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/888346833",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "tuna-beach",
+   "ad": "Tuna Beach",
+   "ilce": "Merkez",
+   "enlem": 42.01259,
+   "boylam": 35.12066,
+   "durum": "dogrulanmamis",
+   "aday": false,
+   "kuzey": false,
+   "not_": "",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "",
+   "issiz_not": "",
+   "tesis": "200 TL; şezlong, duş, kabin, WC (10.2024)",
+   "cankurtaran": "",
+   "uyari": "",
+   "f": {
+    "K": 0.2,
+    "KKD": 0.2,
+    "KD": 0.3,
+    "DKD": 2.5,
+    "D": 6.5,
+    "DGD": 30.0,
+    "GD": 30.0,
+    "GGD": 30.0,
+    "G": 14.8,
+    "GGB": 3.6,
+    "GB": 0.7,
+    "BGB": 0.3,
+    "B": 0.2,
+    "BKB": 0.2,
+    "KB": 0.1,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.enuygun.com/bilgi/sinop-plajlari/",
+     "tarih": "2024-10"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "ordu-koyu-yonu-kumsali",
+   "ad": "Ordu köyü yönü kumsalı",
+   "ilce": "Merkez",
+   "enlem": 41.9754,
+   "boylam": 35.10409,
+   "durum": "dogrulanmamis",
+   "aday": false,
+   "kuzey": false,
+   "not_": "",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "Toprak yol 117 m, yol 351 m",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Adı ve dibi bilinmiyor",
+   "f": {
+    "K": 0.5,
+    "KKD": 5.1,
+    "KD": 6.9,
+    "DKD": 30.0,
+    "D": 30.0,
+    "DGD": 30.0,
+    "GD": 30.0,
+    "GGD": 20.1,
+    "G": 9.2,
+    "GGB": 2.8,
+    "GB": 1.3,
+    "BGB": 0.6,
+    "B": 0.3,
+    "BKB": 0.1,
+    "KB": 0.1,
+    "KKB": 0.2
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/way/213199885",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "cayva-sahili",
+   "ad": "Cayva Sahili",
+   "ilce": "Gerze",
+   "enlem": 41.78392,
+   "boylam": 35.19929,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": false,
+   "not_": "Yasaklı Bedre kıyısıyla karışan konum kaydı; sahada doğrulanmalı.",
+   "zemin": "Taş (OSM etiketi)",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "D010 viyadükleri hemen arkada; iki mendirek",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "Mükemmel, son örnek 385/112) buraya düşüyor",
+   "f": {
+    "K": 1.5,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 30.0,
+    "D": 30.0,
+    "DGD": 30.0,
+    "GD": 7.0,
+    "GGD": 2.4,
+    "G": 0.2,
+    "GGB": 0.1,
+    "GB": 0.1,
+    "BGB": 0.1,
+    "B": 0.2,
+    "BKB": 0.3,
+    "KB": 0.5,
+    "KKB": 1.6
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://www.openstreetmap.org/node/6665352565",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    },
+    {
+     "url": "https://www.sinop.gov.tr/sinop-ili-14-temmuz-2025-tarihli-deniz-suyu-numune-sonuclari",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
   }
  ]
 }

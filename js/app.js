@@ -1,14 +1,15 @@
 // Durum, gezinme ve olaylar.
 import { yukle } from './veri.js';
-import { havaAl, gecerli } from './hava.js';
+import { havaAl, gecerli, noktaAl } from './hava.js';
 import { degerlendir } from './oneri.js';
 import { ekranlar, isaretler } from './ekranlar.js';
 import { haritaKur } from './harita.js';
 
 const ana = document.getElementById('m'), alt = document.getElementById('n');
-const NAV = [['ana', 'dolphin', 'Başlangıç'], ['liste', 'world_map', 'Harita'], ['tekne', 'motor_boat', 'Tekne'], ['yat', 'sailboat', 'Yat turu'], ['taksi', 'taxi', 'Taksi çağır'], ['yaz', 'love_letter', 'Bize yaz']];
+const NAV = [['ana', 'dolphin', 'Başlangıç'], ['liste', 'world_map', 'Harita'], ['etkinlik', 'admission_tickets', 'Etkinlik'], ['yemek', 'fork_and_knife_with_plate', 'Ye-iç'], ['daha', 'spiral_shell', 'Daha']];
+const DAHA = ['tekne', 'yat', 'taksi', 'yaz', 'hakkinda'];
 const d = {
-  veri: null, hava: null, sonHava: null, ekran: 'ana', yerId: null, yon: null, bolge: 'merkez', sira: 0, onay: false, konum: null,
+  veri: null, hava: null, sonHava: null, ekran: 'ana', yerId: null, yon: null, bolge: 'merkez', sira: 0, onay: false, konum: null, noktalar: {},
   ios: /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
 };
 let harita = null;
@@ -28,7 +29,23 @@ function ciz(basa = false) {
   const el = ana.querySelector('#harita');
   if (el) harita = haritaKur(el, { kiyi: d.veri.kiyi, isaretler: isaretler(d), secili: null, kutu: d.bolge, sec: id => git('koy', id) });
   ana.scrollTop = basa ? 0 : kay;
-  alt.innerHTML = NAV.map(([e, i, t]) => `<button data-git="${e}" ${e === d.ekran ? 'aria-current="page"' : ''}><img src="img/${i}.png" alt="">${t}</button>`).join('');
+  noktaGetir(ana.querySelector('[data-nokta]')?.dataset.nokta);
+  alt.innerHTML = NAV.map(([e, i, t]) => `<button data-git="${e}" ${e === d.ekran || (e === 'daha' && DAHA.includes(d.ekran)) ? 'aria-current="page"' : ''}><img src="img/${i}.png" alt="">${t}</button>`).join('');
+}
+
+const depo = { getItem: k => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v) };
+const getir = u => fetch(u, { signal: AbortSignal.timeout(10000) });
+const bekleyen = new Set();
+// Seçilen yerin kendi havası: ekranda not açılınca bir kez istenir.
+async function noktaGetir(id) {
+  const eski = d.noktalar[id];
+  if (!id || bekleyen.has(id) || eski === null || (eski && gecerli(eski, Date.now()))) return;
+  const yer = d.veri.yerler.find(y => y.id === id);
+  if (!yer) return;
+  bekleyen.add(id);
+  d.noktalar[id] = d.ornek ? { ruzgar: 14, yon: 315, hamle: 22, sicaklik: 25, su: 23, dalga: 0.3, zaman: Date.now() } : await noktaAl({ getir, depo, simdi: Date.now(), yer });
+  bekleyen.delete(id);
+  ciz();
 }
 
 function adresten() {
@@ -76,8 +93,9 @@ async function tazele() {
     }
   }
   sonYukleme = Date.now();
+  for (const id in d.noktalar) if (d.noktalar[id] === null) delete d.noktalar[id]; // alınamayanları yeniden dene
   ciz();
-  const r = d.ornek ? { hava: ornekHava() } : await havaAl({ getir: u => fetch(u, { signal: AbortSignal.timeout(10000) }), depo: { getItem: k => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v) }, simdi: Date.now() });
+  const r = d.ornek ? { hava: ornekHava() } : await havaAl({ getir, depo, simdi: Date.now() });
   d.sonHava = r.hava;
   ciz();
 }

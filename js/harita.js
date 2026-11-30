@@ -58,7 +58,7 @@ export function haritaKur(el, { kiyi, isaretler, secili, kutu, sec }) {
       kap.classList.add('hazir');
       el.querySelector(':scope > svg')?.remove();
     });
-    for (const m of isaretler) {
+    for (const m of [...isaretler].sort((u, v) => (u.tur === 'oneri') - (v.tur === 'oneri'))) {
       const dg = document.createElement('button');
       dg.className = `igne ${m.tur}${m.id === secili ? ' secili' : ''}`;
       dg.style.background = m.tur === 'yasak' ? '#fff' : m.renk;

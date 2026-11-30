@@ -12,6 +12,10 @@ export const AYAR = {
   gecerliSaat: 3,
   ileriDk: 15,
   kontrolSaat: 24,
+  minKaynak: 2,      // rüzgâr ve dalga için en az geçerli kaynak
+  ayrisRuzgar: 10,   // km/sa
+  ayrisDalga: 0.5,   // m
+  metnoDk: 90,
   sezon: ['06-15', '09-15'],
   // "Bize yaz" kanalı henüz belli değil: { eposta: '' } ya da { whatsapp: '90…' }
   iletisim: null,
