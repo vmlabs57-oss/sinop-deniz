@@ -1,0 +1,31 @@
+# Resmî duyuruları 15 dakikada bir tarar; değişiklik varsa (ya da saatte bir) siteyi yeniler.
+name: duyuru
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: duyuru
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node bot/duyuru_topla.mjs data/akis.json
+      - name: Kaydet ve yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet data/akis.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "duyuru taraması" data/akis.json
+          git pull -q --rebase && git push -q
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null
