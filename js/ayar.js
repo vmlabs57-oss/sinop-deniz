@@ -17,6 +17,7 @@ export const AYAR = {
   ayrisDalga: 0.5,   // m
   metnoDk: 90,
   sezon: ['06-15', '09-15'],
+  merkez: { enlem: 42.0269, boylam: 35.1511 }, // Sinop şehir merkezi: listeler buradan uzağa sıralanır
   // Resmî duyuru akışı: GitHub görevi günceller; ulaşılamazsa uygulamayla gelen dosya denenir.
   akisAdresi: 'https://vmlabs57-oss.github.io/sinop-deniz/data/akis.json',
   akisEskiSaat: 24,

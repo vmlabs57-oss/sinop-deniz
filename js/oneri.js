@@ -22,11 +22,11 @@ function aciklik(yer, yon, elle) {
 }
 
 const GEREKLI = ['ruzgar', 'ruzgarYon', 'hamle', 'dalga', 'dalgaYon', 'olu', 'oluYon', 'zaman'];
-const km = (y, k) => Math.hypot((y.enlem - k.enlem) * 111, (y.boylam - k.boylam) * 83);
+export const merkezeKm = y => Math.hypot((y.enlem - AYAR.merkez.enlem) * 111.2, (y.boylam - AYAR.merkez.boylam) * 82.6);
 
 export const yayinda = y => y.durum === 'onerilir' || y.durum === 'uyarili' || (y.durum === 'dogrulanmamis' && y.aday === true);
 
-export function degerlendir(yerler, hava, duyurular, simdi, konum) {
+export function degerlendir(yerler, hava, duyurular, simdi) {
   const bos = (durum, neden) => ({ durum, neden, ripUyarisi: false, liste: [] });
   if (!hava || GEREKLI.some(a => !Number.isFinite(hava[a]))) return bos('veri_yok', 'Güncel rüzgâr ve dalga bilgisi eksik.');
 
@@ -63,7 +63,7 @@ export function degerlendir(yerler, hava, duyurular, simdi, konum) {
     if (rip && yer.kuzey) notlar.push('Kuzeyden dalga var: rip akıntısı riski.');
     liste.push({ yer, seviye, notlar });
   }
-  const tarih = x => x.yer.dogrulama_tarihi || '';
-  liste.sort((a, b) => a.seviye - b.seviye || tarih(b).localeCompare(tarih(a)) || (konum ? km(a.yer, konum) - km(b.yer, konum) : 0));
+  // Her zaman merkezden uzağa; aynı uzaklıkta daha korunaklı olan önce.
+  liste.sort((a, b) => merkezeKm(a.yer) - merkezeKm(b.yer) || a.seviye - b.seviye);
   return { durum: 'oneri', neden: null, ripUyarisi: rip && yerler.some(y => y.kuzey), liste };
 }

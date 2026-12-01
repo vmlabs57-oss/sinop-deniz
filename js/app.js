@@ -9,6 +9,7 @@ import { AYAR } from './ayar.js';
 const ana = document.getElementById('m'), alt = document.getElementById('n');
 const NAV = [['ana', 'dolphin', 'Başlangıç'], ['liste', 'world_map', 'Harita'], ['etkinlik', 'admission_tickets', 'Etkinlik'], ['yemek', 'fork_and_knife_with_plate', 'Ye-iç'], ['daha', 'daha', 'Daha']];
 const DAHA = ['tekne', 'yat', 'taksi', 'yaz', 'hakkinda', 'duyuru'];
+// "merkez" ekranı harita sekmesine bağlıdır.
 const d = {
   veri: null, hava: null, sonHava: null, bilgi: null, plan: [], akis: null, yasakGoster: false, ekran: 'ana', yerId: null, bolge: 'merkez', sira: 0, onay: false, konum: null, noktalar: {},
   ios: /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
@@ -22,7 +23,7 @@ function ciz(basa = false) {
   if (!d.veri) return;
   d.simdi = new Date();
   d.hava = d.sonHava && gecerli(d.sonHava, d.simdi.getTime()) ? d.sonHava : null; // açık kalan sayfada veri eskir
-  d.sonuc = degerlendir(d.veri.yerler, d.hava, d.veri.duyurular.duyurular, d.simdi, d.konum);
+  d.sonuc = degerlendir(d.veri.yerler, d.hava, d.veri.duyurular.duyurular, d.simdi);
   const kay = ana.scrollTop, acik = [...ana.querySelectorAll('details')].map(x => x.open);
   harita?.kaldir(); harita = null;
   ana.innerHTML = ekranlar[d.ekran](d);
@@ -31,7 +32,7 @@ function ciz(basa = false) {
   if (el) harita = haritaKur(el, { kiyi: d.veri.kiyi, isaretler: isaretler(d), secili: null, kutu: d.bolge, sec: id => git('koy', id) });
   ana.scrollTop = basa ? 0 : kay;
   noktaGetir(ana.querySelector('[data-nokta]')?.dataset.nokta);
-  alt.innerHTML = NAV.map(([e, i, t]) => `<button data-git="${e}" ${e === d.ekran || (e === 'daha' && DAHA.includes(d.ekran)) ? 'aria-current="page"' : ''}><img src="img/${i}.svg" alt="">${t}</button>`).join('');
+  alt.innerHTML = NAV.map(([e, i, t]) => `<button data-git="${e}" ${e === d.ekran || (e === 'liste' && d.ekran === 'merkez') || (e === 'daha' && DAHA.includes(d.ekran)) ? 'aria-current="page"' : ''}><img src="img/${i}.svg" alt="">${t}</button>`).join('');
 }
 
 const depo = { getItem: k => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v) };
@@ -116,6 +117,8 @@ async function tazele() {
 }
 
 document.addEventListener('click', tikla);
+// Uydu görüntüsü gelmezse alttaki çizim görünsün (hata olayı yakalama aşamasında dinlenir).
+document.addEventListener('error', e => { if (e.target.matches?.('img.uydu')) e.target.remove(); }, true);
 addEventListener('hashchange', adresten);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - sonYukleme > 5 * 60_000) tazele(); });
 addEventListener('online', tazele);

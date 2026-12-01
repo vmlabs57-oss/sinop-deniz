@@ -2074,6 +2074,53 @@
    "dogrulama_tarihi": ""
   },
   {
+   "id": "koy-hizmetleri-alti",
+   "ad": "Köy Hizmetleri Altı",
+   "ilce": "Merkez",
+   "enlem": 42.0246,
+   "boylam": 35.13376,
+   "durum": "yasak",
+   "aday": false,
+   "kuzey": true,
+   "not_": "Kuzey sahili yasak kayıtlarının geçtiği kesimde.",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "",
+   "uyari": "",
+   "f": {
+    "K": 30.0,
+    "KKD": 30.0,
+    "KD": 30.0,
+    "DKD": 0.7,
+    "D": 0.2,
+    "DGD": 0.2,
+    "GD": 0.1,
+    "GGD": 0.1,
+    "G": 0.1,
+    "GGB": 0.1,
+    "GB": 0.2,
+    "BGB": 0.6,
+    "B": 4.7,
+    "BKB": 8.0,
+    "KB": 30.0,
+    "KKB": 30.0
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
    "id": "mavi-beach-kaleyazisi",
    "ad": "Mavi Beach (Kaleyazısı)",
    "ilce": "Merkez",
@@ -2699,6 +2746,53 @@
     },
     {
      "url": "https://www.openstreetmap.org/way/114844459",
+     "tarih": "2026-11-30"
+    }
+   ],
+   "dogrulama_tarihi": ""
+  },
+  {
+   "id": "kumsal-csbs-noktasi",
+   "ad": "Kumsal",
+   "ilce": "Merkez",
+   "enlem": 42.01637,
+   "boylam": 35.12772,
+   "durum": "dogrulanmamis",
+   "aday": false,
+   "kuzey": false,
+   "not_": "",
+   "zemin": "",
+   "deniz_ici": "",
+   "derinlesme": "",
+   "ulasim": "",
+   "issiz_not": "",
+   "tesis": "",
+   "cankurtaran": "Kayıtlı değil; bayrak sistemi var",
+   "uyari": "2022-2023 sınıfı Zayıf",
+   "f": {
+    "K": 0.1,
+    "KKD": 0.1,
+    "KD": 0.1,
+    "DKD": 0.1,
+    "D": 3.8,
+    "DGD": 30.0,
+    "GD": 30.0,
+    "GGD": 30.0,
+    "G": 17.8,
+    "GGB": 8.2,
+    "GB": 2.2,
+    "BGB": 1.0,
+    "B": 0.3,
+    "BKB": 0.3,
+    "KB": 0.2,
+    "KKB": 0.1
+   },
+   "ruzgar_elle": {},
+   "dalga_elle": {},
+   "fotograflar": [],
+   "kaynaklar": [
+    {
+     "url": "https://yuzme.saglik.gov.tr/ara?cityId=57",
      "tarih": "2026-11-30"
     }
    ],
