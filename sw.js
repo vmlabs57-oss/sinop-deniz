@@ -1,9 +1,9 @@
 // Çevrimdışı çalışma. Veri dosyaları önce ağdan; hava ve harita döşemeleri buradan geçmez.
-const SURUM = 'sinop-v10';
+const SURUM = 'sinop-v13';
 const KABUK = [
   './', 'index.html', 'app.css', 'manifest.webmanifest',
   'js/app.js', 'js/ayar.js', 'js/ekranlar.js', 'js/harita.js', 'js/hava.js', 'js/oneri.js', 'js/veri.js',
-  'data/yerler.json', 'data/duyurular.json', 'data/isletmeler.json', 'data/kiyi.json', 'data/etkinlikler.json', 'data/yemek.json',
+  'data/yerler.json', 'data/duyurular.json', 'data/isletmeler.json', 'data/kiyi.json', 'data/etkinlikler.json', 'data/yemek.json', 'data/fotograflar.json',
   'fonts/baloo.ttf', 'vendor/maplibre-gl.js', 'vendor/maplibre-gl.css',
   'img/dolphin.svg', 'img/beach_with_umbrella.svg', 'img/compass.svg', 'img/spiral_shell.svg', 'img/motor_boat.svg', 'img/sailboat.svg', 'img/taxi.svg', 'img/world_map.svg', 'img/love_letter.svg', 'img/admission_tickets.svg', 'img/fork_and_knife_with_plate.svg', 'img/sun.svg', 'img/sun_behind_cloud.svg', 'img/cloud.svg', 'img/fog.svg', 'img/cloud_with_rain.svg', 'img/cloud_with_snow.svg', 'img/cloud_with_lightning_and_rain.svg', 'img/crescent_moon.svg', 'img/droplet.svg', 'img/thermometer.svg', 'img/water_wave.svg', 'img/leaf_fluttering_in_wind.svg', 'img/wind_face.svg', 'img/dalga.svg', 'img/daha.svg', 'img/duyuru.svg', 'img/sun_horizon.svg', 'img/elektrik.svg', 'img/yol.svg', 'img/spor.svg', 'img/ikon-180.png', 'img/ikon-192.png', 'img/ikon-512.png',
 ];
@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
       return y;
     };
     // Kod ve veri: önce ağ (güncelleme hemen ulaşsın), yoksa önbellek. Resim, yazı tipi, kitaplık: önce önbellek.
-    if (/\/(img|fonts|vendor)\//.test(u.pathname)) return (await c.match(e.request)) ?? agdan();
+    if (/\/(img|fonts|vendor|foto)\//.test(u.pathname)) return (await c.match(e.request)) ?? agdan();
     try {
       const y = await agdan();
       if (y.ok) return y;
