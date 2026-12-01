@@ -43,10 +43,11 @@ const RESMI = /^https:\/\/www\.sinop\.(gov|bel)\.tr\//;
 const akisOgeleri = d => (d.akis?.ogeler ?? []).filter(x => RESMI.test(x.url))
   .map(x => ({ ...x, tur: x.tur.filter(t => Object.hasOwn(KONU_ADI, t)) })).filter(x => x.tur.length);
 const yeni = (d, x, gun) => x.tarih && d.simdi.getTime() - Date.parse(`${x.tarih}T00:00:00+03:00`) <= gun * 86_400_000;
-const duyuruKarti = x => `<a class="duyuru" href="${kacir(x.url)}" target="_blank" rel="noopener"><em class="k-${kacir(x.tur[0])}">${x.tur.map(t => kacir(KONU_ADI[t] ?? t)).join(', ')}</em><b>${kacir(x.baslik)}</b><small>${[x.kaynak, x.tarih?.split('-').reverse().join('.')].filter(Boolean).map(kacir).join(', ')}</small></a>`;
+const KONU_SIMGE = { deniz: 'water_wave', hava: 'sun_behind_cloud', su: 'droplet', elektrik: 'elektrik', yol: 'yol', etkinlik: 'admission_tickets', spor: 'spor' };
+const duyuruKarti = x => `<a class="duyuru" href="${kacir(x.url)}" target="_blank" rel="noopener"><span class="balonik k-${kacir(x.tur[0])}">${ik(KONU_SIMGE[x.tur[0]] ?? 'duyuru')}</span><span><b>${kacir(x.baslik)}</b><small>${[x.tur.map(t => KONU_ADI[t] ?? t).join(', '), x.kaynak, x.tarih?.split('-').reverse().slice(0, 2).join('.')].filter(Boolean).map(kacir).join(' · ')}</small></span></a>`;
 function anaDuyuru(d) {
   const L = akisOgeleri(d).filter(x => yeni(d, x, 14) && !x.tur.includes('deniz')).slice(0, 3);
-  return `${L.length ? `<h3>Resmî duyurular</h3>${L.map(duyuruKarti).join('')}` : ''}<button class="bag" data-git="duyuru">Tüm duyurular</button>`;
+  return `${L.length ? `<h3>Sinop’ta neler oluyor?</h3>${L.map(duyuruKarti).join('')}` : ''}<button class="hap-btn" data-git="duyuru">${ik('duyuru')}Tüm duyurulara bak</button>`;
 }
 
 export function serit(d) {
@@ -93,26 +94,32 @@ function havaKarti(d) {
 function gunPlani(d) {
   const L = d.hava ? (d.plan ?? []).filter(x => x.t >= d.simdi.getTime() - PLAN_PAYI) : [];
   if (!L.length) return '';
-  let dogrulanmamis = false;
+  let dogrulanmamis = false, sari = false;
+  const ZAMAN = { 9: ['sabah', 'sun_horizon'], 13: ['ogle', 'sun'], 17: ['aksam', 'sun_horizon'] };
   const kartlar = L.map(x => {
-    const h = x.hava;
-    let ic = '<p>Bu saat için tahmin alınamadı.</p>', ozet = '';
+    const h = x.hava, [sinif, resim] = ZAMAN[x.saat] ?? ZAMAN[13];
+    let ic = '<p class="soz">Bu saat için tahmin alınamadı.</p>', kosul = '';
     if (h) {
-      ozet = `${yonAdi(h.ruzgarYon)} ${sayi(h.ruzgar)} km/sa, dalga ${sayi(h.dalga, 1)} m, ölü dalga ${sayi(h.olu, 1)} m`;
+      kosul = `<div class="kosul"><span>${yonAdi(h.ruzgarYon)} ${sayi(h.ruzgar)} km/sa</span><span>dalga ${sayi(h.dalga, 1)} m</span><span>ölü dalga ${sayi(h.olu, 1)} m</span></div>`;
       const s = degerlendir(d.veri.yerler, h, d.veri.duyurular.duyurular, new Date(x.t), d.konum);
-      if (s.durum === 'kiyida_kal') ic = `<p class="sert">Deniz sert (${kacir(s.neden)}): yüzme yok.</p>`;
-      else if (!s.liste.length) ic = '<p>Bu saatte uygun görünen yer yok.</p>';
+      if (s.durum === 'kiyida_kal') ic = `<p class="soz sert">Deniz huysuz (${kacir(s.neden)}), bu saatte yüzme yok.</p>`;
+      else if (!s.liste.length) ic = '<p class="soz">Bu saatte içimize sinen bir yer çıkmadı.</p>';
       else {
-        dogrulanmamis ||= s.liste.slice(0, 6).some(i => i.yer.durum === 'dogrulanmamis');
-        ic = `<div class="yerhap">${s.liste.slice(0, 6).map(i => `<button class="${i.seviye ? 'sari' : ''}" data-yer="${kacir(i.yer.id)}">${kacir(i.yer.ad)}${i.yer.durum === 'dogrulanmamis' ? ' *' : ''}</button>`).join('')}</div>${s.liste.length > 6 ? `<p><small>ve ${s.liste.length - 6} yer daha</small></p>` : ''}${s.ripUyarisi ? '<p class="sert">Kuzey kıyıda rip akıntısı riski.</p>' : ''}`;
+        const ilk = s.liste.slice(0, 6);
+        dogrulanmamis ||= ilk.some(i => i.yer.durum === 'dogrulanmamis'); sari ||= ilk.some(i => i.seviye);
+        ic = `<div class="yerhap">${ilk.map(i => `<button class="${i.seviye ? 'sari' : ''}" data-yer="${kacir(i.yer.id)}">${kacir(i.yer.ad)}${i.yer.durum === 'dogrulanmamis' ? ' *' : ''}</button>`).join('')}</div>${s.liste.length > 6 ? `<p><small>ve ${s.liste.length - 6} yer daha</small></p>` : ''}${s.ripUyarisi ? '<p class="soz sert">Kuzey kıyıda rip akıntısı riski.</p>' : ''}`;
       }
     }
-    return `<div class="dilim"><b>${x.ad} ${String(x.saat).padStart(2, '0')}:00</b><small>${ozet}</small>${ic}</div>`;
+    return `<div class="dilim ${sinif}"><div class="dilim-bas"><span class="balonik">${ik(resim)}</span><b>${x.ad}</b><time>${String(x.saat).padStart(2, '0')}:00</time></div>${ic}${kosul}</div>`;
   }).join('');
-  return `<section class="plan"><h3>${L[0].gun}, saat saat nereye?</h3>${kartlar}<p class="not">Tahmine göre; yola çıkmadan yeniden bak.${dogrulanmamis ? ' * doğrulanmadı.' : ''} Sarı: biraz rüzgâr ya da dalga alabilir.</p></section>`;
+  return `<section class="plan"><h3>${L[0].gun} saat saat nereye?</h3>${kartlar}<p class="not">Tahmin bu, yola çıkmadan bir daha bak.${dogrulanmamis ? ' * henüz doğrulanmadı.' : ''}${sari ? ' Sarı: biraz rüzgâr ya da dalga alabilir.' : ''}</p></section>`;
 }
 
-const kiyidaKal = s => `<div class="kart"><img class="ik dev" src="img/water_wave.svg" alt=""><h2>${s.durum === 'kiyida_kal' ? 'Bugün kıyıda kal!' : 'Hava bilgisi yok'}</h2><p>${s.durum === 'kiyida_kal' ? `Deniz sert olabilir (en yüksek tahmin): ${kacir(s.neden)}.` : 'Güncel rüzgâr ve dalga gelmeden yer önermiyorum.'}</p></div>`;
+const CAY = '<svg class="cay" viewBox="0 0 120 110" aria-hidden="true"><path d="M46 8q-9 9 0 18t0 16M64 4q-9 10 0 20t0 18M82 10q-8 8 0 16t0 14" fill="none" stroke="#f3b184" stroke-width="4" stroke-linecap="round"/><ellipse cx="62" cy="96" rx="46" ry="9" fill="#fff" stroke="#d2452f" stroke-width="3"/><path d="M42 48h40q2 12-7 20t0 24H49q9-16 0-24t-7-20Z" fill="#fff" stroke="#b9603f" stroke-width="3" stroke-linejoin="round"/><path d="M45 57h34q-2 6-7 11t1 21H51q6-16 1-21t-7-11Z" fill="#c8452b"/></svg>';
+// Fırtınada samimi ama net: yüzme yok. Veri yoksa süs değil, bilgi.
+const kiyidaKal = s => (s.durum === 'kiyida_kal'
+  ? `<div class="kart kiyida">${CAY}<h2>Bugün kıyıda kal!</h2><p>Deniz biraz huysuz: ${kacir(s.neden)} bekleniyor. Yüzmeyi başka güne bırakalım, çayın demi hazır.</p><div class="iki"><button class="hap-btn" data-git="liste">${ik('beach_with_umbrella')}Kuytu köşeler</button><button class="hap-btn" data-git="yemek">${ik('fork_and_knife_with_plate')}Ne yesek?</button></div></div>`
+  : `<div class="kart kiyida"><h2>Hava bilgisi yok</h2><p>Güncel rüzgâr ve dalga gelmeden yer önermiyorum. Birazdan yeniden bakalım.</p></div>`);
 
 const kotra = g => `<svg viewBox="0 0 250 190" width="${g}" aria-hidden="true"><path d="M124 12V128" stroke="#7a4a24" stroke-width="5"/><path d="M118 20L40 118H118Z" fill="#fffaf0" stroke="#1d3f8f" stroke-width="3"/><path d="M132 34L200 118H132Z" fill="#fffaf0" stroke="#1d3f8f" stroke-width="3"/><path d="M124 12l34 8-34 10Z" fill="#d7263d"/><path d="M22 128H228L196 166H58Z" fill="#a8642f"/><path d="M22 128H228L220 138H31Z" fill="#d7263d"/><path d="M31 138H220L212 147H39Z" fill="#fffaf0"/><path d="M0 168q16-12 32 0t32 0 32 0 32 0 32 0 32 0 32 0 32 0" fill="none" stroke="#1d3f8f" stroke-width="5" stroke-linecap="round"/></svg>`;
 

@@ -63,6 +63,13 @@ export function ayristir(bicim, html, taban) {
   });
 }
 
+// Sık taramada gereksiz kayıt olmasın: içerik ya da kaynak durumu değiştiyse veya son kayıt 1 saati geçtiyse yaz.
+export function yazilmali(onceki, yeni) {
+  if (!onceki?.guncelleme) return true;
+  const oz = a => JSON.stringify([a.ogeler, a.kaynaklar]);
+  return oz(onceki) !== oz(yeni) || Date.parse(yeni.guncelleme) - Date.parse(onceki.guncelleme) >= 3_600_000;
+}
+
 export async function topla({ al, simdi, onceki, kaynaklar = KAYNAKLAR }) {
   const sinir = new Date(simdi.getTime() - 90 * 86_400_000).toISOString().slice(0, 10);
   const durum = [], ogeler = [];
@@ -94,7 +101,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     return y.text();
   };
   const sonuc = await topla({ al, simdi: new Date(), onceki });
-  if (dosya) writeFileSync(dosya, JSON.stringify(sonuc, null, 1) + '\n');
+  if (dosya && yazilmali(onceki, sonuc)) writeFileSync(dosya, JSON.stringify(sonuc, null, 1) + '\n');
   console.log(sonuc.kaynaklar.map(k => `${k.ad}: ${k.ok ? k.adet : 'ALINAMADI'}`).join(' | '), '| ilgili:', sonuc.ogeler.length);
   for (const x of sonuc.ogeler) console.log(x.tarih, x.tur.join(','), x.baslik.slice(0, 90));
   process.exit(sonuc.kaynaklar.some(k => k.ok) ? 0 : 1);
