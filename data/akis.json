@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-08T12:43:18.514Z",
+ "guncelleme": "2026-12-08T13:56:12.280Z",
  "kaynaklar": [
   {
    "ad": "Valilik haber",
@@ -13,13 +13,13 @@
   },
   {
    "ad": "Belediye haber",
-   "ok": true,
-   "adet": 9
+   "ok": false,
+   "adet": 0
   },
   {
    "ad": "Belediye etkinlik",
-   "ok": true,
-   "adet": 1
+   "ok": false,
+   "adet": 0
   }
  ],
  "ogeler": [
